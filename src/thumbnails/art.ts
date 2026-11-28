@@ -54,6 +54,7 @@ const BY_POST: Record<string, Motif> = {
   "basic-pension-qualify": "shield",
   "unemployment-benefit": "briefcase",
   "hidden-insurance-money": "shield",
+  "isa-contribution-limit": "calculator",
 };
 
 const BY_CATEGORY: Record<string, Motif> = {

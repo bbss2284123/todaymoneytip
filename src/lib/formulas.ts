@@ -184,6 +184,35 @@ export function pensionCredit(input: { savings: number; irp: number; salary: num
   return { counted, savingsLeft, totalLeft, rate, credit, sentence };
 }
 
+/** 조세특례제한법 제91조의18. 2천만 원 × [1 + 지난 햇수(4년에서 멈춤)] − 누적. 총액 1억 원. */
+export const ISA_ANNUAL_UNIT = 20_000_000;
+export const ISA_YEAR_CAP = 4;
+export const ISA_TOTAL_CAP = 100_000_000;
+
+function isaWon(amount: number): string {
+  if (amount > 0 && amount % 100_000_000 === 0) {
+    const eok = amount / 100_000_000;
+    return eok === 1 ? "1억 원" : `${eok}억 원`;
+  }
+  return plainMoney(amount);
+}
+
+export function isaContributionRoom(input: { years: number; contributed: number }): {
+  years: number;
+  gross: number;
+  room: number;
+  totalLeft: number;
+  sentence: string;
+} {
+  const years = Math.min(ISA_YEAR_CAP, Math.max(0, Math.floor(input.years)));
+  const contributed = Math.max(0, Math.floor(input.contributed));
+  const gross = ISA_ANNUAL_UNIT * (1 + years);
+  const totalLeft = Math.max(0, ISA_TOTAL_CAP - contributed);
+  const room = Math.max(0, Math.min(gross - contributed, totalLeft));
+  const sentence = `올해 더 넣을 수 있는 금액은 ${isaWon(room)}이에요. 2,000만 원에 ${1 + years}를 곱한 ${isaWon(gross)}에서 이미 넣은 돈을 뺐어요. 전체는 1억 원을 넘기지 않아요.`;
+  return { years, gross, room, totalLeft, sentence };
+}
+
 /** 소득세법 제59조의3 제4항. 전환금액의 10%와 300만 원 중 적은 금액. 지방소득세는 그 공제액의 10%. */
 export const ISA_TRANSFER_CAP = 3_000_000;
 export const LOCAL_CREDIT_ON_INCOME_TAX = 0.1;
@@ -427,6 +456,11 @@ export const formulaMeta = {
     baseDate: "2026-11-22",
     oneLiner: "옮긴 금액의 10%와 300만 원 중 작은 금액에, 총급여 5,500만 원 이하면 15%, 넘으면 12%를 곱해요.",
     meaning: "추가 한도만 계산해요. 연금저축 600만 원 한도는 빠졌어요. 근로소득만 있을 때이고, 다른 소득이 있으면 종합소득 4,500만 원으로 갈려요. 낼 세금보다 많이 빠지지는 않아요.",
+  },
+  "isa-limit": {
+    baseDate: "2026-11-29",
+    oneLiner: "2,000만 원에 1과 지난 햇수를 곱하고, 이미 넣은 돈을 빼요. 지난 햇수는 4년에서 멈추고, 전체는 1억 원이에요.",
+    meaning: "재형저축이나 장기집합투자증권저축이 있으면 총 1억 원에서 그 계약금액을 빼요. 이자와 배당을 다시 넣은 돈은 한도에 없어요.",
   },
   "monthly-dividend": {
     baseDate: "2026-11-27",
