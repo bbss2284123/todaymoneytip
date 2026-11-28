@@ -1673,6 +1673,59 @@ export const figures: Record<string, Figure[]> = {
       caption: "안내가 와도 주소부터 확인해요.",
     },
   ],
+  "isa-contribution-limit": [
+    {
+      id: "isa-annual-limit-table",
+      kind: "summary",
+      ratio: "4:5",
+      kicker: "ISA 납입한도",
+      lead: "2,000만",
+      rows: [
+        { label: "가입한 해", value: "2,000만 원", tone: "base" },
+        { label: "1년 뒤", value: "4,000만 원", tone: "up" },
+        { label: "4년 이상", value: "1억 원", tone: "up" },
+      ],
+      source: "조세특례제한법",
+      alt: "ISA 납입한도 비교 표. 아직 넣지 않았다면 가입한 해는 2,000만 원, 1년 뒤는 4,000만 원, 4년 이상은 1억 원이에요.",
+      caption: "이미 넣은 돈은 이 금액에서 빼요.",
+    },
+    {
+      id: "isa-remaining-limit-steps",
+      kind: "steps",
+      ratio: "4:5",
+      title: "남은 한도 조회",
+      steps: [
+        { title: "금융회사 앱", detail: "가입한 계좌" },
+        { title: "가입일", detail: "지난 햇수" },
+        { title: "넣은 금액", detail: "지금까지 합계" },
+        { title: "계산식", detail: "화면과 맞춰요" },
+      ],
+      source: "조세특례제한법 시행령",
+      alt: "ISA 납입한도 남은 금액 조회 순서. 금융회사 앱에서 가입일과 넣은 금액을 봐요.",
+      caption: "협회 첫 화면이 아니라, 가입한 회사 앱을 봐요.",
+    },
+    {
+      id: "isa-taxfree-type-compare",
+      kind: "compare",
+      ratio: "4:5",
+      title: "한도와 비과세",
+      leftTitle: "넣는 한도",
+      rightTitle: "비과세",
+      left: [
+        { text: "계산식은 같아요", ok: true },
+        { text: "중개·신탁·일임", ok: true },
+        { text: "전체는 1억 원", ok: true },
+      ],
+      right: [
+        { text: "조건이면 400만 원", ok: true },
+        { text: "아니면 200만 원", ok: true },
+        { text: "넘으면 9%", ok: true },
+      ],
+      source: "조세특례제한법",
+      alt: "ISA 납입한도 종류 비교. 넣는 한도는 같고, 비과세는 400만 원 또는 200만 원, 넘으면 9%예요.",
+      caption: "서민형은 넣는 한도가 아니라 비과세 금액이에요.",
+    },
+  ],
 };
 
 export function figuresOf(postId: string): Figure[] {

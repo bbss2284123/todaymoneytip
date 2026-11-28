@@ -73,6 +73,9 @@ const cards: Record<string, Omit<ThumbInput, "title" | "keyword" | "category" | 
     lines: ["숨은 보험금 찾기", "내 몫을 조회해요"],
     caption: "2025년 말 규모",
   },
+  "isa-contribution-limit": {
+    caption: "못 넣은 돈은 남아요",
+  },
 };
 
 const explainers: Record<string, { title: string; rows: { left: string; right: string }[] }> = {
@@ -199,6 +202,9 @@ async function main() {
         }
         if (id === "hidden-insurance-money") {
           writeFileSync(path.join(dir, "hidden-insurance-money-og.webp"), await sharp(png).webp({ quality: 78 }).toBuffer());
+        }
+        if (id === "isa-contribution-limit") {
+          writeFileSync(path.join(dir, "isa-contribution-limit-og.webp"), await sharp(png).webp({ quality: 78 }).toBuffer());
         }
         const discover = await renderThumb({ ...base, style, width: 1200, height: 675 });
         writeFileSync(path.join(dir, "discover.png"), discover);

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { cardDeduction, depositInterest, housingPension, isaTransfer, kpassRefund, monthlyDividendPrincipal, pensionCredit, pensionTiming, severanceTax } from "../src/lib/formulas";
+import { cardDeduction, depositInterest, housingPension, isaContributionRoom, isaTransfer, kpassRefund, monthlyDividendPrincipal, pensionCredit, pensionTiming, severanceTax } from "../src/lib/formulas";
 
 test("퇴직소득 1억 원 20년 예시", () => {
   const tax = severanceTax({ income: 100_000_000, years: 20 });
@@ -93,6 +93,20 @@ test("세후 월 50만 원, 분배율 5% 가정의 원금", () => {
   assert.equal(monthlyDividendPrincipal({ monthlyAfterTax: 500_000, yieldTenth: 60 }).principal, 118_203_317);
   assert.equal(monthlyDividendPrincipal({ monthlyAfterTax: 500_000, yieldTenth: 70 }).principal, 101_317_129);
   assert.equal(monthlyDividendPrincipal({ monthlyAfterTax: 500_000, yieldTenth: 0 }).principal, 0);
+});
+
+test("ISA 납입한도는 지난 햇수와 누적을 뺀다", () => {
+  const row = isaContributionRoom({ years: 1, contributed: 10_000_000 });
+  assert.equal(row.years, 1);
+  assert.equal(row.gross, 40_000_000);
+  assert.equal(row.room, 30_000_000);
+  assert.equal(isaContributionRoom({ years: 0, contributed: 0 }).room, 20_000_000);
+  assert.equal(isaContributionRoom({ years: 4, contributed: 0 }).room, 100_000_000);
+  assert.equal(isaContributionRoom({ years: 9, contributed: 0 }).years, 4);
+  assert.equal(isaContributionRoom({ years: 9, contributed: 0 }).room, 100_000_000);
+  assert.equal(isaContributionRoom({ years: 1, contributed: 50_000_000 }).room, 0);
+  assert.equal(isaContributionRoom({ years: 4, contributed: 80_000_000 }).room, 20_000_000);
+  assert.match(row.sentence, /3,000만 원/);
 });
 
 test("ISA 3천만 원 이전은 추가 한도 300만 원", () => {
