@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { cardDeduction, depositInterest, housingPension, isaContributionRoom, isaTransfer, kpassRefund, monthlyDividendPrincipal, pensionCredit, pensionTiming, severanceTax } from "../src/lib/formulas";
+import { cardDeduction, depositInterest, housingPension, isaContributionRoom, isaTransfer, kpassRefund, monthlyDividendPrincipal, pensionCredit, pensionTiming, refinanceFirstYear, severanceTax } from "../src/lib/formulas";
 
 test("퇴직소득 1억 원 20년 예시", () => {
   const tax = severanceTax({ income: 100_000_000, years: 20 });
@@ -126,4 +126,20 @@ test("ISA 3천만 원 이전은 추가 한도 300만 원", () => {
   assert.equal(small.extra, 1_000_000);
   const capped = isaTransfer({ amount: 80_000_000, salary: 40_000_000 });
   assert.equal(capped.extra, 3_000_000);
+});
+
+test("주담대 3억 원, 0.5%포인트, 수수료율 예시 0.6%, 남은 1/3", () => {
+  const row = refinanceFirstYear({ balance: 300_000_000, gapTenth: 5, feeTenth: 6, remainNum: 1, remainDen: 3 });
+  assert.equal(row.interest, 1_500_000);
+  assert.equal(row.fee, 600_000);
+  assert.equal(row.net, 900_000);
+  assert.match(row.sentence, /150만 원/);
+  assert.match(row.sentence, /90만 원/);
+  const loss = refinanceFirstYear({ balance: 100_000_000, gapTenth: 3, feeTenth: 10, remainNum: 1, remainDen: 1 });
+  assert.equal(loss.interest, 300_000);
+  assert.equal(loss.fee, 1_000_000);
+  assert.equal(loss.net, -700_000);
+  const done = refinanceFirstYear({ balance: 300_000_000, gapTenth: 5, feeTenth: 6, remainNum: 0, remainDen: 3 });
+  assert.equal(done.fee, 0);
+  assert.equal(done.net, 1_500_000);
 });

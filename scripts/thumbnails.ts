@@ -206,6 +206,9 @@ async function main() {
         if (id === "isa-contribution-limit") {
           writeFileSync(path.join(dir, "isa-contribution-limit-og.webp"), await sharp(png).webp({ quality: 78 }).toBuffer());
         }
+        if (id === "mortgage-refinance") {
+          writeFileSync(path.join(dir, "mortgage-refinance-og.webp"), await sharp(png).webp({ quality: 78 }).toBuffer());
+        }
         const discover = await renderThumb({ ...base, style, width: 1200, height: 675 });
         writeFileSync(path.join(dir, "discover.png"), discover);
         writeFileSync(path.join(dir, "feed.png"), discover);
