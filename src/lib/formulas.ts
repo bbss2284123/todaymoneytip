@@ -406,6 +406,32 @@ export function monthlyDividendPrincipal(input: { monthlyAfterTax: number; yield
   return { annualAfterTax, annualBeforeTax, principal, sentence };
 }
 
+/** 금리차는 0.1%포인트 단위. gapTenth 5 = 0.5%포인트. feeTenth 6 = 수수료율 0.6%. */
+export function refinanceFirstYear(input: {
+  balance: number;
+  gapTenth: number;
+  feeTenth: number;
+  remainNum: number;
+  remainDen: number;
+}): { interest: number; fee: number; net: number; sentence: string } {
+  const balance = Math.max(0, Math.round(input.balance));
+  const gapTenth = Math.max(0, Math.round(input.gapTenth));
+  const feeTenth = Math.max(0, Math.round(input.feeTenth));
+  const remainNum = Math.max(0, Math.round(input.remainNum));
+  const remainDen = Math.max(0, Math.round(input.remainDen));
+  const interest = Math.floor((balance * gapTenth) / 1000);
+  const fee = remainDen === 0 ? 0 : Math.floor((balance * feeTenth * remainNum) / (1000 * remainDen));
+  const net = interest - fee;
+  const saved = `연 이자는 ${plainMoney(interest)} 줄어요. 수수료는 ${plainMoney(fee)}이에요.`;
+  const sentence =
+    net > 0
+      ? `${saved} 첫해 순이득은 ${plainMoney(net)}이에요.`
+      : net < 0
+        ? `${saved} 첫해에는 수수료가 ${plainMoney(Math.abs(net))} 더 커요.`
+        : `${saved} 첫해 순이득은 0원이에요.`;
+  return { interest, fee, net, sentence };
+}
+
 export const formulaMeta = {
   "pension-timing": {
     baseDate: "2026-10-28",
@@ -466,5 +492,10 @@ export const formulaMeta = {
     baseDate: "2026-11-27",
     oneLiner: "세후 월액으로 1년 금액을 만들고, 15.4%를 되돌린 뒤 분배율로 나눠요.",
     meaning: "분배율은 가정이에요. 수익률이 아니고, 원금이 줄 수 있어요. 금융소득이 2,000만 원을 넘으면 15.4%로 끝나지 않아요.",
+  },
+  refinance: {
+    baseDate: "2026-11-29",
+    oneLiner: "잔액에 금리 차이를 곱한 1년 이자에서, 수수료율에 남은 기간 비율을 곱한 돈을 빼요.",
+    meaning: "원금을 나눠 갚는 이자는 빠졌어요. 수수료율은 약정서 숫자로 바꾸세요. 청구액은 금융회사 화면이 기준이에요.",
   },
 } as const;

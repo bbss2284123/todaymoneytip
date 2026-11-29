@@ -133,6 +133,16 @@ export const POST_THEME: Record<string, ThumbTheme> = {
     label: "보험",
     art: { stroke: "#d6ecf8", fill: "#3d88b0", deep: "#12384e", paper: "#f4fbff", accent: "#ffe08a" },
   },
+  "mortgage-refinance": {
+    from: "#1a1020",
+    to: "#6a3a58",
+    glow: "rgba(244, 196, 214, 0.20)",
+    pillBg: "#f8e8f0",
+    pillFg: "#4a1830",
+    pillIcon: "house",
+    label: "대출",
+    art: { stroke: "#ffd6e6", fill: "#c46a88", deep: "#5a2840", paper: "#fff6fa", accent: "#ffe08a" },
+  },
   "credit-card-deduction-december": {
     from: "#1a0812",
     to: "#8a3058",

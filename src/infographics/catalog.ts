@@ -1726,6 +1726,37 @@ export const figures: Record<string, Figure[]> = {
       caption: "서민형은 넣는 한도가 아니라 비과세 금액이에요.",
     },
   ],
+  "mortgage-refinance": [
+    {
+      id: "mortgage-refinance-interest-saving-table",
+      kind: "summary",
+      ratio: "1:1",
+      kicker: "주담대 갈아타기",
+      lead: "0.5%p",
+      rows: [
+        { label: "1억 원", value: "연 50만 원", tone: "down" },
+        { label: "2억 원", value: "연 100만 원", tone: "down" },
+        { label: "3억 원", value: "연 150만 원", tone: "down" },
+      ],
+      source: "잔액에 금리 차이를 곱한 값",
+      alt: "주담대 갈아타기 대출 잔액 금리 차이별 연간 이자 감소 표",
+      caption: "0.5%포인트 칸이에요. 다른 칸은 본문 표에 있어요.",
+    },
+    {
+      id: "mortgage-refinance-net-benefit-diagram",
+      kind: "steps",
+      ratio: "4:5",
+      title: "첫해 순이득",
+      steps: [
+        { title: "3억·0.5%p", detail: "연 150만 원" },
+        { title: "수수료 예시", detail: "0.6%면 60만 원" },
+        { title: "첫해", detail: "90만 원" },
+      ],
+      source: "수수료율은 예시",
+      alt: "주담대 갈아타기 이자 감소에서 중도상환수수료를 뺀 순이득 계산 도식",
+      caption: "0.6%는 수수료율 예시이고, 남은 비율은 1/3이에요.",
+    },
+  ],
 };
 
 export function figuresOf(postId: string): Figure[] {
