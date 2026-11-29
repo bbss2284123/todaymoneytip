@@ -56,6 +56,7 @@ const BY_POST: Record<string, Motif> = {
   "hidden-insurance-money": "shield",
   "isa-contribution-limit": "calculator",
   "mortgage-refinance": "house",
+  "retirement-pension-return": "coins",
 };
 
 const BY_CATEGORY: Record<string, Motif> = {
