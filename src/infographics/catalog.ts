@@ -1757,6 +1757,35 @@ export const figures: Record<string, Figure[]> = {
       caption: "0.6%는 수수료율 예시이고, 남은 비율은 1/3이에요.",
     },
   ],
+  "retirement-pension-return": [
+    {
+      id: "retirement-pension-return-10-year-gap",
+      kind: "bar",
+      ratio: "1:1",
+      title: "10년 뒤 적립금",
+      bars: [
+        { label: "연 2%", value: "6,095만 원", amount: 6095, tone: "base" },
+        { label: "연 5%", value: "8,144만 원", amount: 8144, tone: "up" },
+      ],
+      source: "매년 같은 수익률 가정",
+      alt: "퇴직연금 수익률을 연 2%와 연 5%로 가정했을 때 10년 뒤 적립금 차이를 보여주는 그래프예요.",
+      caption: "5,000만 원을 10년 둔 가정이에요. 막대는 만 원 반올림이고, 차이는 약 2,050만 원이에요.",
+    },
+    {
+      id: "retirement-pension-in-kind-transfer-steps",
+      kind: "steps",
+      ratio: "4:5",
+      title: "실물이전 순서",
+      steps: [
+        { title: "사전조회", detail: "지금 회사 앱" },
+        { title: "계좌 개설", detail: "옮길 회사 하나" },
+        { title: "이전 신청", detail: "조회와 따로" },
+      ],
+      source: "고용노동부 · 금융감독원",
+      alt: "퇴직연금 실물이전을 사전조회부터 계좌 개설, 신청까지 나타내는 순서 도식이에요.",
+      caption: "지금 회사 앱에서 조회한 뒤, 계좌를 열고 따로 신청해요.",
+    },
+  ],
 };
 
 export function figuresOf(postId: string): Figure[] {
