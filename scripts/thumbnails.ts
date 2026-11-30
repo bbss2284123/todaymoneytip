@@ -79,6 +79,9 @@ const cards: Record<string, Omit<ThumbInput, "title" | "keyword" | "category" | 
   "retirement-pension-return": {
     caption: "내 계좌부터 확인해요",
   },
+  "marriage-birth-gift-deduction": {
+    caption: "기본공제와 따로예요",
+  },
 };
 
 const explainers: Record<string, { title: string; rows: { left: string; right: string }[] }> = {
@@ -214,6 +217,9 @@ async function main() {
         }
         if (id === "retirement-pension-return") {
           writeFileSync(path.join(dir, "retirement-pension-return-og.webp"), await sharp(png).webp({ quality: 78 }).toBuffer());
+        }
+        if (id === "marriage-birth-gift-deduction") {
+          writeFileSync(path.join(dir, "marriage-birth-gift-deduction-og.webp"), await sharp(png).webp({ quality: 78 }).toBuffer());
         }
         const discover = await renderThumb({ ...base, style, width: 1200, height: 675 });
         writeFileSync(path.join(dir, "discover.png"), discover);

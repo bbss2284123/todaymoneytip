@@ -57,6 +57,7 @@ const BY_POST: Record<string, Motif> = {
   "isa-contribution-limit": "calculator",
   "mortgage-refinance": "house",
   "retirement-pension-return": "coins",
+  "marriage-birth-gift-deduction": "envelope",
 };
 
 const BY_CATEGORY: Record<string, Motif> = {
