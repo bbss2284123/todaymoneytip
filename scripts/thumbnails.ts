@@ -82,6 +82,9 @@ const cards: Record<string, Omit<ThumbInput, "title" | "keyword" | "category" | 
   "marriage-birth-gift-deduction": {
     caption: "기본공제와 따로예요",
   },
+  "nps-survivor-pension": {
+    caption: "가입기간별 40%부터",
+  },
 };
 
 const explainers: Record<string, { title: string; rows: { left: string; right: string }[] }> = {
@@ -220,6 +223,9 @@ async function main() {
         }
         if (id === "marriage-birth-gift-deduction") {
           writeFileSync(path.join(dir, "marriage-birth-gift-deduction-og.webp"), await sharp(png).webp({ quality: 78 }).toBuffer());
+        }
+        if (id === "nps-survivor-pension") {
+          writeFileSync(path.join(dir, "nps-survivor-pension-og.webp"), await sharp(png).webp({ quality: 78 }).toBuffer());
         }
         const discover = await renderThumb({ ...base, style, width: 1200, height: 675 });
         writeFileSync(path.join(dir, "discover.png"), discover);

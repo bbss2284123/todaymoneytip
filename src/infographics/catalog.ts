@@ -1833,6 +1833,44 @@ export const figures: Record<string, Figure[]> = {
       caption: "현금 증여 안내의 메뉴 이름이에요.",
     },
   ],
+  "nps-survivor-pension": [
+    {
+      id: "nps-survivor-pension-rate-table",
+      kind: "summary",
+      ratio: "1:1",
+      kicker: "국민연금 유족연금",
+      lead: "40% · 50% · 60%",
+      rows: [
+        { label: "10년 미만", value: "40%", tone: "base" },
+        { label: "10~20년", value: "50%", tone: "base" },
+        { label: "20년 이상", value: "60%", tone: "up" },
+      ],
+      source: "국민연금법 · 국민연금공단",
+      alt: "국민연금 유족연금 가입기간별 지급률 표",
+      caption: "기본연금액에 이 비율을 곱하고, 부양가족연금액을 더해요.",
+    },
+    {
+      id: "nps-survivor-overlap-adjustment",
+      kind: "compare",
+      ratio: "4:5",
+      title: "둘이면 하나를 고름",
+      leftTitle: "유족연금",
+      rightTitle: "본인 연금+30%",
+      left: [
+        { text: "유족연금을 고름", ok: true },
+        { text: "본인 연금은 멈춤", ok: false },
+        { text: "전액을 같이 안 줌", ok: false },
+      ],
+      right: [
+        { text: "본인 연금을 고름", ok: true },
+        { text: "유족연금의 30%", ok: true },
+        { text: "반환일시금은 예외", ok: false },
+      ],
+      source: "국민연금법 · 국민연금공단",
+      alt: "국민연금 유족연금과 노령연금 중복 조정 도식",
+      caption: "유족연금을 고르지 않으면 30%를 더해요.",
+    },
+  ],
 };
 
 export function figuresOf(postId: string): Figure[] {
