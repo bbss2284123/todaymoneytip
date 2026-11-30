@@ -58,6 +58,7 @@ const BY_POST: Record<string, Motif> = {
   "mortgage-refinance": "house",
   "retirement-pension-return": "coins",
   "marriage-birth-gift-deduction": "envelope",
+  "nps-survivor-pension": "shield",
 };
 
 const BY_CATEGORY: Record<string, Motif> = {
