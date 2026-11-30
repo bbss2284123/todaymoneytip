@@ -1786,6 +1786,53 @@ export const figures: Record<string, Figure[]> = {
       caption: "지금 회사 앱에서 조회한 뒤, 계좌를 열고 따로 신청해요.",
     },
   ],
+  "marriage-birth-gift-deduction": [
+    {
+      id: "marriage-birth-gift-deduction-timeline",
+      kind: "timeline",
+      ratio: "4:5",
+      title: "공제 기간",
+      marks: [
+        { label: "혼인신고", detail: "앞뒤 2년" },
+        { label: "출생·입양", detail: "그날부터 2년" },
+        { label: "받는 날", detail: "2024년 1월 1일 후" },
+        { label: "합산 한도", detail: "평생 1억 원" },
+      ],
+      source: "상속세 및 증여세법",
+      alt: "혼인 출산 증여재산공제 기간 그림. 혼인신고 전후 2년, 출생 후 2년이에요.",
+      caption: "혼인은 신고일 앞뒤 2년, 출산은 출생일부터 2년이에요.",
+    },
+    {
+      id: "marriage-birth-gift-deduction-amount",
+      kind: "summary",
+      ratio: "1:1",
+      kicker: "혼인 출산 공제",
+      lead: "과세표준 0원",
+      rows: [
+        { label: "받은 돈", value: "1억 5천만 원", tone: "base" },
+        { label: "기본공제", value: "5천만 원", tone: "down" },
+        { label: "혼인공제", value: "1억 원", tone: "down" },
+      ],
+      source: "상속세 및 증여세법",
+      alt: "혼인 출산 증여재산공제 예시. 1억 5천만 원에서 기본공제 5천만 원과 혼인공제 1억 원을 빼면 과세표준 0원이에요.",
+      caption: "성인이고, 최근 10년 증여가 없는 예시예요.",
+    },
+    {
+      id: "hometax-gift-tax-steps",
+      kind: "steps",
+      ratio: "4:5",
+      title: "신고 순서",
+      steps: [
+        { title: "로그인", detail: "홈택스" },
+        { title: "세금신고", detail: "증여세 신고" },
+        { title: "맞춤신고", detail: "날짜와 관계" },
+        { title: "공제 확인", detail: "혼인·출산 1억" },
+      ],
+      source: "국세청",
+      alt: "홈택스 증여세 신고 혼인 출산 증여재산공제 입력 순서",
+      caption: "현금 증여 안내의 메뉴 이름이에요.",
+    },
+  ],
 };
 
 export function figuresOf(postId: string): Figure[] {
