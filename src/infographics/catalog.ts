@@ -1871,6 +1871,52 @@ export const figures: Record<string, Figure[]> = {
       caption: "유족연금을 고르지 않으면 30%를 더해요.",
     },
   ],
+  "housing-subscription-deduction": [
+    {
+      id: "housing-subscription-deduction-eligibility-flow",
+      kind: "steps",
+      ratio: "4:5",
+      title: "받는 사람",
+      steps: [
+        { title: "근로소득", detail: "일용은 빠짐" },
+        { title: "총급여", detail: "7천만 원 이하" },
+        { title: "그해 집", detail: "하루도 없음" },
+        { title: "세대 자리", detail: "세대주·배우자" },
+      ],
+      source: "조세특례제한법 · 국세청",
+      alt: "청약통장 소득공제 조건 총급여 7천만 원 무주택 세대주 판단 순서도",
+      caption: "네 칸을 모두 갖춰야 해요.",
+    },
+    {
+      id: "housing-subscription-deduction-tax-saving-table",
+      kind: "bar",
+      ratio: "1:1",
+      title: "120만 원 공제",
+      bars: [
+        { label: "6.6%", value: "79,200원", amount: 79200, tone: "base" },
+        { label: "16.5%", value: "198,000원", amount: 198000, tone: "up" },
+        { label: "26.4%", value: "316,800원", amount: 316800, tone: "up" },
+      ],
+      source: "국세청 · 지방세법",
+      alt: "청약통장 소득공제 120만 원 세율별 세금 감소 표. 6.6%는 79,200원, 16.5%는 198,000원, 26.4%는 316,800원이에요.",
+      caption: "한 구간에 120만 원 전부가 있을 때예요.",
+    },
+    {
+      id: "housing-subscription-deduction-certificate-steps",
+      kind: "steps",
+      ratio: "4:5",
+      title: "확인서",
+      steps: [
+        { title: "가입 은행", detail: "통장이 있는 곳" },
+        { title: "무주택", detail: "세대가 집이 없음" },
+        { title: "기한", detail: "다음 해 2월 말" },
+        { title: "횟수", detail: "한 번이면 됨" },
+      ],
+      source: "조세특례제한법 · 국세청",
+      alt: "청약통장 소득공제 무주택확인서 다음 해 2월 말 제출 순서",
+      caption: "회사에 내기 전에 은행에 먼저 내요.",
+    },
+  ],
 };
 
 export function figuresOf(postId: string): Figure[] {
