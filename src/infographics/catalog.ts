@@ -1917,6 +1917,39 @@ export const figures: Record<string, Figure[]> = {
       caption: "회사에 내기 전에 은행에 먼저 내요.",
     },
   ],
+  "year-end-tax-parents": [
+    {
+      id: "year-end-tax-parents-eligibility-flow",
+      kind: "steps",
+      ratio: "4:5",
+      title: "공제 판단",
+      steps: [
+        { title: "나이", detail: "2026년 중 60세" },
+        { title: "소득", detail: "100만 원 이하" },
+        { title: "한 명", detail: "형제는 한 명만" },
+        { title: "부양", detail: "생활비를 실제로" },
+      ],
+      source: "소득세법 · 국세청",
+      alt: "연말정산 부모님 부양가족 공제 가능 여부 판단 순서도",
+      caption: "네 칸을 모두 갖춰야 해요.",
+    },
+    {
+      id: "parents-pension-income-amount-example",
+      kind: "summary",
+      ratio: "4:5",
+      kicker: "과세 연금액",
+      lead: "516만 원",
+      rows: [
+        { label: "300만 원", value: "0원", tone: "up" },
+        { label: "400만 원", value: "30만 원", tone: "up" },
+        { label: "516만 원", value: "100만 원", tone: "base" },
+        { label: "600만 원", value: "150만 원", tone: "down" },
+      ],
+      source: "국세청 · 소득세법",
+      alt: "부모님 국민연금 과세 연금액별 연말정산 소득금액 계산 예시 표",
+      caption: "오른쪽은 소득금액이에요. 516만 6,667원이면 100만 원이에요.",
+    },
+  ],
 };
 
 export function figuresOf(postId: string): Figure[] {

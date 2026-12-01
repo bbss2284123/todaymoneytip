@@ -89,6 +89,9 @@ const cards: Record<string, Omit<ThumbInput, "title" | "keyword" | "category" | 
     lines: ["청약통장 소득공제", "최대 120만 원"],
     caption: "무주택 세대주와 배우자",
   },
+  "year-end-tax-parents": {
+    caption: "기초연금은 빠져요",
+  },
 };
 
 const explainers: Record<string, { title: string; rows: { left: string; right: string }[] }> = {
@@ -233,6 +236,9 @@ async function main() {
         }
         if (id === "housing-subscription-deduction") {
           writeFileSync(path.join(dir, "housing-subscription-deduction-og.webp"), await sharp(png).webp({ quality: 78 }).toBuffer());
+        }
+        if (id === "year-end-tax-parents") {
+          writeFileSync(path.join(dir, "year-end-tax-parents-dependent-og.webp"), await sharp(png).webp({ quality: 78 }).toBuffer());
         }
         const discover = await renderThumb({ ...base, style, width: 1200, height: 675 });
         writeFileSync(path.join(dir, "discover.png"), discover);

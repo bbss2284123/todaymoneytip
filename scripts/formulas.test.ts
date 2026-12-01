@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { cardDeduction, depositInterest, housingPension, isaContributionRoom, isaTransfer, kpassRefund, monthlyDividendPrincipal, pensionCredit, pensionTiming, refinanceFirstYear, severanceTax } from "../src/lib/formulas";
+import { cardDeduction, depositInterest, housingPension, isaContributionRoom, isaTransfer, kpassRefund, monthlyDividendPrincipal, parentsPensionIncome, pensionCredit, pensionTiming, refinanceFirstYear, severanceTax } from "../src/lib/formulas";
 
 test("퇴직소득 1억 원 20년 예시", () => {
   const tax = severanceTax({ income: 100_000_000, years: 20 });
@@ -142,4 +142,25 @@ test("주담대 3억 원, 0.5%포인트, 수수료율 예시 0.6%, 남은 1/3", 
   const done = refinanceFirstYear({ balance: 300_000_000, gapTenth: 5, feeTenth: 6, remainNum: 0, remainDen: 3 });
   assert.equal(done.fee, 0);
   assert.equal(done.net, 1_500_000);
+});
+
+test("부모님 국민연금 과세분 516만 6,667원은 소득금액 100만 원", () => {
+  const line = parentsPensionIncome({ taxable: 5_166_667 });
+  assert.equal(line.deduction, 4_166_667);
+  assert.equal(line.income, 1_000_000);
+  assert.equal(line.eligible, true);
+  const under = parentsPensionIncome({ taxable: 5_000_000 });
+  assert.equal(under.deduction, 4_100_000);
+  assert.equal(under.income, 900_000);
+  assert.equal(under.eligible, true);
+  const four = parentsPensionIncome({ taxable: 4_000_000 });
+  assert.equal(four.deduction, 3_700_000);
+  assert.equal(four.income, 300_000);
+  const six = parentsPensionIncome({ taxable: 6_000_000 });
+  assert.equal(six.deduction, 4_500_000);
+  assert.equal(six.income, 1_500_000);
+  assert.equal(six.eligible, false);
+  assert.equal(parentsPensionIncome({ taxable: 3_000_000 }).income, 0);
+  assert.equal(parentsPensionIncome({ taxable: 7_700_000 }).deduction, 5_040_000);
+  assert.equal(parentsPensionIncome({ taxable: 50_000_000 }).deduction, 9_000_000);
 });
