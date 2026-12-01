@@ -860,6 +860,38 @@
         }
       ],
       "factsHashAtStyleEdit": "3ca11229a46b2d52b1140bbf64d45c24560119b6d3a9b7dc3415d2ef8ad02ddb"
+    },
+    "year-end-tax-parents": {
+      "stage": "scheduled",
+      "keyword": "연말정산 부모님 공제",
+      "history": [
+        {
+          "stage": "facts",
+          "at": "2026-12-02T08:40:00.000Z",
+          "note": "국세청·소득세법·국민연금공단 확인"
+        },
+        {
+          "stage": "draft",
+          "at": "2026-12-02T08:50:00.000Z"
+        },
+        {
+          "stage": "content-edit",
+          "at": "2026-12-02T08:50:00.000Z"
+        },
+        {
+          "stage": "style-edit",
+          "at": "2026-12-02T08:50:00.000Z"
+        },
+        {
+          "stage": "check",
+          "at": "2026-12-02T08:50:00.000Z"
+        },
+        {
+          "stage": "scheduled",
+          "at": "2026-12-02T08:50:00.000Z"
+        }
+      ],
+      "factsHashAtStyleEdit": "b1038d565f7cd4c2afccfdd16b826e9d77c93ad11bfff10a6b4ed2538a33ed6a"
     }
   }
 }

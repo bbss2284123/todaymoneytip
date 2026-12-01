@@ -432,6 +432,28 @@ export function refinanceFirstYear(input: {
   return { interest, fee, net, sentence };
 }
 
+/** 소득세법 제47조의2. 공제액 한도 900만 원. 국세청·국민연금공단 표. */
+export function parentsPensionIncome(input: { taxable: number }): {
+  taxable: number;
+  deduction: number;
+  income: number;
+  eligible: boolean;
+  sentence: string;
+} {
+  const taxable = Math.max(0, Math.round(input.taxable));
+  let deduction: number;
+  if (taxable <= 3_500_000) deduction = taxable;
+  else if (taxable <= 7_000_000) deduction = 3_500_000 + Math.round((taxable - 3_500_000) * 0.4);
+  else if (taxable <= 14_000_000) deduction = 4_900_000 + Math.round((taxable - 7_000_000) * 0.2);
+  else deduction = 6_300_000 + Math.round((taxable - 14_000_000) * 0.1);
+  deduction = Math.min(9_000_000, deduction);
+  const income = taxable - deduction;
+  const eligible = income <= 1_000_000;
+  const tail = eligible ? "다른 소득이 없으면 소득 요건을 채워요." : "100만 원을 넘어요.";
+  const sentence = `공제는 ${plainMoney(deduction)}이에요. 소득금액은 ${plainMoney(income)}이에요. ${tail}`;
+  return { taxable, deduction, income, eligible, sentence };
+}
+
 export const formulaMeta = {
   "pension-timing": {
     baseDate: "2026-10-28",
@@ -497,5 +519,10 @@ export const formulaMeta = {
     baseDate: "2026-11-29",
     oneLiner: "잔액에 금리 차이를 곱한 1년 이자에서, 수수료율에 남은 기간 비율을 곱한 돈을 빼요.",
     meaning: "원금을 나눠 갚는 이자는 빠졌어요. 수수료율은 약정서 숫자로 바꾸세요. 청구액은 금융회사 화면이 기준이에요.",
+  },
+  "parents-pension": {
+    baseDate: "2026-12-02",
+    oneLiner: "과세 연금액에서 연금소득공제를 빼면 소득금액이 나와요. 100만 원 이하면 소득 요건을 채워요.",
+    meaning: "넣은 금액은 공단 화면의 과세 연금액이에요. 다른 소득이 있으면 그 소득금액을 더하세요. 나이와 실제 부양은 이 칸 밖에 있어요.",
   },
 } as const;
