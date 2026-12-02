@@ -3,7 +3,7 @@ import housing from "../../data/housing-pension-2026-03-01.json";
 import { formulaMeta } from "../../lib/formulas";
 
 interface Props {
-  preset: "pension-timing" | "severance" | "health" | "housing" | "living-gap" | "pension-credit" | "card-deduction" | "deposit" | "kpass" | "isa-transfer" | "isa-limit" | "monthly-dividend" | "refinance" | "parents-pension";
+  preset: "pension-timing" | "severance" | "health" | "housing" | "living-gap" | "pension-credit" | "card-deduction" | "deposit" | "kpass" | "isa-transfer" | "isa-limit" | "monthly-dividend" | "refinance" | "parents-pension" | "private-pension";
 }
 const { preset } = Astro.props;
 const meta = formulaMeta[preset];
@@ -316,11 +316,28 @@ const prices = housing.pricesWon.join(",");
       </div>
     </>
   )}
+  {preset === "private-pension" && (
+    <>
+      <label class="calc-field">비교하는 사적연금
+        <input inputmode="numeric" data-input="pension" value="18000000" />
+      </label>
+      <div class="stepper">
+        <button type="button" data-field="pension" data-step="-1000000">−</button>
+        <output data-show="pension">1,800만 원</output>
+        <button type="button" data-field="pension" data-step="1000000">+</button>
+      </div>
+      <div class="choice-row">
+        <button type="button" class="choice" data-pension="18000000" aria-pressed="true">1,800만 원</button>
+        <button type="button" class="choice" data-bracket="low" aria-pressed="true">다른 소득 없음</button>
+        <button type="button" class="choice" data-bracket="high">35% 구간</button>
+      </div>
+    </>
+  )}
   <p class="calc-result" data-result></p>
   <p>{meta.meaning}</p>
 </section>
 <script>
-  import { cardDeduction, depositInterest, healthPremium, housingPension, isaContributionRoom, isaTransfer, kpassRefund, livingGap, monthlyDividendPrincipal, parentsPensionIncome, pensionCredit, pensionTiming, plainMoney, refinanceFirstYear, severanceTax } from "../../lib/formulas";
+  import { cardDeduction, depositInterest, healthPremium, housingPension, isaContributionRoom, isaTransfer, kpassRefund, livingGap, monthlyDividendPrincipal, parentsPensionIncome, pensionCredit, pensionTiming, plainMoney, privatePensionTaxChoice, refinanceFirstYear, severanceTax } from "../../lib/formulas";
   import type { KpassCard, KpassGroup, KpassRegion } from "../../lib/formulas";
 
   const money = (value: number) => plainMoney(value);
@@ -358,11 +375,13 @@ const prices = housing.pricesWon.join(",");
       remainNum: 1,
       remainDen: 3,
       taxable: 5_166_667,
+      pension: 18_000_000,
+      highBracket: false,
       kgroup: "general" as KpassGroup,
       kregion: "capital" as KpassRegion,
       kcard: "normal" as KpassCard,
     };
-    type MoneyKey = "monthly" | "income" | "annual" | "spend" | "savings" | "irp" | "salary" | "credit" | "debit" | "principal" | "rateTenth" | "fare" | "rides" | "transfer" | "contributed" | "goal" | "yieldTenth" | "balance" | "gapTenth" | "feeTenth" | "taxable";
+    type MoneyKey = "monthly" | "income" | "annual" | "spend" | "savings" | "irp" | "salary" | "credit" | "debit" | "principal" | "rateTenth" | "fare" | "rides" | "transfer" | "contributed" | "goal" | "yieldTenth" | "balance" | "gapTenth" | "feeTenth" | "taxable" | "pension";
     if (preset === "isa-limit") state.years = 1;
     const result = box.querySelector("[data-result]");
     const paint = () => {
@@ -397,6 +416,7 @@ const prices = housing.pricesWon.join(",");
         }
         if (key === "feeTenth") node.textContent = `수수료율 예시 ${(state.feeTenth / 10).toFixed(1)}%`;
         if (key === "taxable") node.textContent = money(state.taxable);
+        if (key === "pension") node.textContent = money(state.pension);
       });
       box.querySelectorAll("[data-taxable]").forEach((button) => {
         button.setAttribute("aria-pressed", button.getAttribute("data-taxable") === String(state.taxable) ? "true" : "false");
@@ -480,6 +500,9 @@ const prices = housing.pricesWon.join(",");
       if (preset === "parents-pension") {
         result.textContent = parentsPensionIncome({ taxable: state.taxable }).sentence;
       }
+      if (preset === "private-pension") {
+        result.textContent = privatePensionTaxChoice({ pension: state.pension, highBracket: state.highBracket }).sentence;
+      }
     };
     box.addEventListener("input", (event) => {
       const target = event.target as HTMLInputElement;
@@ -530,6 +553,14 @@ const prices = housing.pricesWon.join(",");
       }
       if (target.dataset.taxable) {
         state.taxable = Math.max(0, Number(target.dataset.taxable));
+      }
+      if (target.dataset.pension) {
+        state.pension = Math.max(0, Number(target.dataset.pension));
+      }
+      if (target.dataset.bracket === "low" || target.dataset.bracket === "high") {
+        state.highBracket = target.dataset.bracket === "high";
+        box.querySelectorAll("[data-bracket]").forEach((button) => button.setAttribute("aria-pressed", "false"));
+        target.setAttribute("aria-pressed", "true");
       }
       if (target.dataset.remain) {
         const [num, den] = target.dataset.remain.split("/").map((part) => Number(part));

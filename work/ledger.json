@@ -924,6 +924,38 @@
         }
       ],
       "factsHashAtStyleEdit": "0307d5b66559968fae40f54dcaf7916f2758e1c835bef896844665282cddff1f"
+    },
+    "private-pension-15m-tax": {
+      "stage": "scheduled",
+      "keyword": "사적연금 1500만원 분리과세",
+      "history": [
+        {
+          "stage": "facts",
+          "at": "2026-12-03T08:40:00.000Z",
+          "note": "국세청·소득세법 제14조·제20조의3·제64조의4·지방세법 제93조 확인"
+        },
+        {
+          "stage": "draft",
+          "at": "2026-12-03T08:40:00.000Z"
+        },
+        {
+          "stage": "content-edit",
+          "at": "2026-12-03T08:40:00.000Z"
+        },
+        {
+          "stage": "style-edit",
+          "at": "2026-12-03T08:40:00.000Z"
+        },
+        {
+          "stage": "check",
+          "at": "2026-12-03T08:40:00.000Z"
+        },
+        {
+          "stage": "scheduled",
+          "at": "2026-12-03T08:40:00.000Z"
+        }
+      ],
+      "factsHashAtStyleEdit": "aa3965f83d40d4a5a1696ea2f5431f797fde7cad51eee7a9a094b747733e9d70"
     }
   }
 }

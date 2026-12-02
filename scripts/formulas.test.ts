@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { cardDeduction, depositInterest, housingPension, isaContributionRoom, isaTransfer, kpassRefund, monthlyDividendPrincipal, parentsPensionIncome, pensionCredit, pensionTiming, refinanceFirstYear, severanceTax } from "../src/lib/formulas";
+import { cardDeduction, depositInterest, housingPension, isaContributionRoom, isaTransfer, kpassRefund, monthlyDividendPrincipal, parentsPensionIncome, pensionCredit, pensionTiming, privatePensionTaxChoice, refinanceFirstYear, severanceTax } from "../src/lib/formulas";
 
 test("퇴직소득 1억 원 20년 예시", () => {
   const tax = severanceTax({ income: 100_000_000, years: 20 });
@@ -163,4 +163,16 @@ test("부모님 국민연금 과세분 516만 6,667원은 소득금액 100만 �
   assert.equal(parentsPensionIncome({ taxable: 3_000_000 }).income, 0);
   assert.equal(parentsPensionIncome({ taxable: 7_700_000 }).deduction, 5_040_000);
   assert.equal(parentsPensionIncome({ taxable: 50_000_000 }).deduction, 9_000_000);
+});
+
+test("사적연금 1,800만 원은 다른 소득이 없으면 종합과세 소득세가 적음", () => {
+  const quiet = privatePensionTaxChoice({ pension: 18_000_000, highBracket: false });
+  assert.equal(quiet.over, true);
+  assert.equal(quiet.separateIncome, 2_700_000);
+  assert.equal(quiet.separateLocal, 270_000);
+  assert.equal(quiet.separateSum, 2_970_000);
+  assert.equal(quiet.comprehensive, 588_000);
+  const high = privatePensionTaxChoice({ pension: 18_000_000, highBracket: true });
+  assert.equal(high.comprehensive, 3_955_000);
+  assert.equal(privatePensionTaxChoice({ pension: 15_000_000, highBracket: false }).over, false);
 });

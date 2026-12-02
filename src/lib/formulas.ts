@@ -432,6 +432,62 @@ export function refinanceFirstYear(input: {
   return { interest, fee, net, sentence };
 }
 
+/** 소득세법 제47조의2. 사적연금 1,500만 원 초과 선택. 국세청 표, 제64조의4, 지방세법 제93조 제17항. */
+export function pensionIncomeDeduction(total: number): number {
+  const amount = Math.max(0, Math.round(total));
+  let deduction: number;
+  if (amount <= 3_500_000) deduction = amount;
+  else if (amount <= 7_000_000) deduction = 3_500_000 + Math.floor(((amount - 3_500_000) * 40) / 100);
+  else if (amount <= 14_000_000) deduction = 4_900_000 + Math.floor(((amount - 7_000_000) * 20) / 100);
+  else deduction = 6_300_000 + Math.floor(((amount - 14_000_000) * 10) / 100);
+  return Math.min(9_000_000, deduction);
+}
+
+export function privatePensionTaxChoice(input: { pension: number; highBracket: boolean }): {
+  over: boolean;
+  separateIncome: number;
+  separateLocal: number;
+  separateSum: number;
+  comprehensive: number;
+  sentence: string;
+} {
+  const pension = Math.max(0, Math.round(input.pension));
+  const separateIncome = Math.floor((pension * 15) / 100);
+  const separateLocal = Math.floor((pension * 15) / 1000);
+  const separateSum = separateIncome + separateLocal;
+  const incomeAmount = pension - pensionIncomeDeduction(pension);
+  const comprehensive = input.highBracket
+    ? Math.floor((incomeAmount * 35) / 100)
+    : incomeTaxOnBase(Math.max(0, incomeAmount - 1_500_000));
+  if (pension <= 15_000_000) {
+    return {
+      over: false,
+      separateIncome,
+      separateLocal,
+      separateSum,
+      comprehensive,
+      sentence: "1,500만 원 이하예요. 이 칸의 15% 선택은 넘는 금액에 써요.",
+    };
+  }
+  const cheaper =
+    comprehensive < separateIncome
+      ? "소득세만 보면 종합과세가 더 적어요."
+      : comprehensive > separateIncome
+        ? "소득세만 보면 분리과세가 더 적어요."
+        : "소득세가 같아요.";
+  const comprehensiveLabel = input.highBracket
+    ? `35% 구간 소득세는 ${plainMoney(comprehensive)}이에요.`
+    : `다른 소득이 없으면 종합과세 소득세는 ${plainMoney(comprehensive)}이에요.`;
+  return {
+    over: true,
+    separateIncome,
+    separateLocal,
+    separateSum,
+    comprehensive,
+    sentence: `분리과세는 소득세 ${plainMoney(separateIncome)}, 지방소득세 ${plainMoney(separateLocal)}, 합계 ${plainMoney(separateSum)}이에요. ${comprehensiveLabel} ${cheaper}`,
+  };
+}
+
 /** 소득세법 제47조의2. 공제액 한도 900만 원. 국세청·국민연금공단 표. */
 export function parentsPensionIncome(input: { taxable: number }): {
   taxable: number;
@@ -524,5 +580,10 @@ export const formulaMeta = {
     baseDate: "2026-12-02",
     oneLiner: "과세 연금액에서 연금소득공제를 빼면 소득금액이 나와요. 100만 원 이하면 소득 요건을 채워요.",
     meaning: "넣은 금액은 공단 화면의 과세 연금액이에요. 다른 소득이 있으면 그 소득금액을 더하세요. 나이와 실제 부양은 이 칸 밖에 있어요.",
+  },
+  "private-pension": {
+    baseDate: "2026-12-03",
+    oneLiner: "1,500만 원을 넘으면 그 연금 전체에 소득세 15%와 지방소득세 1.5%를 곱해요. 종합과세는 공제 뒤 기본세율이에요.",
+    meaning: "다른 소득 없음은 본인 기본공제 150만 원만 뺀 소득세예요. 35% 구간은 연금소득금액 전부가 그 세율에 있고, 1억 5,000만 원을 넘지 않을 때예요. 세액공제와 이미 뗀 세금은 없어요.",
   },
 } as const;
