@@ -92,6 +92,10 @@ const cards: Record<string, Omit<ThumbInput, "title" | "keyword" | "category" | 
   "year-end-tax-parents": {
     caption: "기초연금은 빠져요",
   },
+  "farmland-pension-monthly": {
+    lines: ["농지연금 월지급금", "조회 화면"],
+    caption: "생년월일과 농지가격",
+  },
 };
 
 const explainers: Record<string, { title: string; rows: { left: string; right: string }[] }> = {
@@ -239,6 +243,9 @@ async function main() {
         }
         if (id === "year-end-tax-parents") {
           writeFileSync(path.join(dir, "year-end-tax-parents-dependent-og.webp"), await sharp(png).webp({ quality: 78 }).toBuffer());
+        }
+        if (id === "farmland-pension-monthly") {
+          writeFileSync(path.join(dir, "farmland-pension-monthly-og.webp"), await sharp(png).webp({ quality: 78 }).toBuffer());
         }
         const discover = await renderThumb({ ...base, style, width: 1200, height: 675 });
         writeFileSync(path.join(dir, "discover.png"), discover);

@@ -892,6 +892,38 @@
         }
       ],
       "factsHashAtStyleEdit": "b1038d565f7cd4c2afccfdd16b826e9d77c93ad11bfff10a6b4ed2538a33ed6a"
+    },
+    "farmland-pension-monthly": {
+      "stage": "scheduled",
+      "keyword": "농지연금 월지급금 조회",
+      "history": [
+        {
+          "stage": "facts",
+          "at": "2026-12-02T01:50:00.000Z",
+          "note": "농지은행 예상연금조회·가입요건·지급방식·가입절차·제출서류·시행령 제19조의9 확인"
+        },
+        {
+          "stage": "draft",
+          "at": "2026-12-02T01:53:22.186Z"
+        },
+        {
+          "stage": "content-edit",
+          "at": "2026-12-02T01:53:22.475Z"
+        },
+        {
+          "stage": "style-edit",
+          "at": "2026-12-02T01:53:22.740Z"
+        },
+        {
+          "stage": "check",
+          "at": "2026-12-02T01:53:23.007Z"
+        },
+        {
+          "stage": "scheduled",
+          "at": "2026-12-02T01:53:23.264Z"
+        }
+      ],
+      "factsHashAtStyleEdit": "0307d5b66559968fae40f54dcaf7916f2758e1c835bef896844665282cddff1f"
     }
   }
 }
