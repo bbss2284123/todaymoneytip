@@ -61,6 +61,7 @@ const BY_POST: Record<string, Motif> = {
   "nps-survivor-pension": "shield",
   "year-end-tax-parents": "calculator",
   "farmland-pension-monthly": "calculator",
+  "private-pension-15m-tax": "calculator",
 };
 
 const BY_CATEGORY: Record<string, Motif> = {

@@ -96,6 +96,9 @@ const cards: Record<string, Omit<ThumbInput, "title" | "keyword" | "category" | 
     lines: ["농지연금 월지급금", "조회 화면"],
     caption: "생년월일과 농지가격",
   },
+  "private-pension-15m-tax": {
+    caption: "다른 소득부터 보세요",
+  },
 };
 
 const explainers: Record<string, { title: string; rows: { left: string; right: string }[] }> = {
@@ -246,6 +249,9 @@ async function main() {
         }
         if (id === "farmland-pension-monthly") {
           writeFileSync(path.join(dir, "farmland-pension-monthly-og.webp"), await sharp(png).webp({ quality: 78 }).toBuffer());
+        }
+        if (id === "private-pension-15m-tax") {
+          writeFileSync(path.join(dir, "private-pension-15m-tax-og.webp"), await sharp(png).webp({ quality: 78 }).toBuffer());
         }
         const discover = await renderThumb({ ...base, style, width: 1200, height: 675 });
         writeFileSync(path.join(dir, "discover.png"), discover);
