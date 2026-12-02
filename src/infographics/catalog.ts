@@ -1950,6 +1950,73 @@ export const figures: Record<string, Figure[]> = {
       caption: "오른쪽은 소득금액이에요. 516만 6,667원이면 100만 원이에요.",
     },
   ],
+  "farmland-pension-monthly": [
+    {
+      id: "farmland-pension-lookup-steps",
+      kind: "steps",
+      ratio: "4:5",
+      title: "조회 화면",
+      steps: [
+        { title: "연금 메뉴", detail: "은퇴직불을 열어요" },
+        { title: "예상연금조회", detail: "농지연금 안이에요" },
+        { title: "생년월일", detail: "60세 이상" },
+        { title: "결과확인", detail: "농지가격을 넣어요" },
+      ],
+      source: "농지은행 · 2026년 12월 2일",
+      alt: "농지연금 월지급금 조회 화면 순서. 연금 메뉴, 예상연금조회, 생년월일 60세, 결과확인이에요.",
+      caption: "로그인 없이 조회만 할 수 있어요.",
+    },
+    {
+      id: "farmland-pension-monthly-by-age",
+      kind: "bar",
+      ratio: "1:1",
+      title: "1억 원, 종신정액",
+      bars: [
+        { label: "65세", value: "350,440원", amount: 350440, tone: "base" },
+        { label: "70세", value: "398,130원", amount: 398130, tone: "up" },
+        { label: "75세", value: "459,930원", amount: 459930, tone: "up" },
+      ],
+      source: "농지은행 · 2026년 12월 2일",
+      alt: "농지연금 월지급금 조회. 공시지가 1억 원 종신정액형은 65세 350,440원, 70세 398,130원, 75세 459,930원이에요.",
+      caption: "비승계, 공시가 1억 원이에요.",
+    },
+    {
+      id: "farmland-pension-type-compare",
+      kind: "compare",
+      ratio: "4:5",
+      title: "70세, 1억 원",
+      leftTitle: "종신정액",
+      rightTitle: "기간 20년",
+      left: [
+        { text: "월 398,130원", ok: true },
+        { text: "살아 있는 동안", ok: true },
+        { text: "매달 같은 금액", ok: true },
+      ],
+      right: [
+        { text: "월 467,080원", ok: true },
+        { text: "20년 뒤 끊김", ok: false },
+        { text: "63세부터 가능", ok: true },
+      ],
+      source: "농지은행 · 2026년 12월 2일",
+      alt: "농지연금 월지급금 조회 비교. 70세 공시지가 1억 원 종신정액 398,130원, 기간정액 20년 467,080원이에요.",
+      caption: "70세는 기간정액 20년형만 열려요.",
+    },
+    {
+      id: "farmland-pension-apply-steps",
+      kind: "steps",
+      ratio: "4:5",
+      title: "신청 순서",
+      steps: [
+        { title: "신청서", detail: "로그인 후 작성" },
+        { title: "전화상담", detail: "관할 지사" },
+        { title: "서류", detail: "14일 안에 제출" },
+        { title: "계약", detail: "지사에 방문" },
+      ],
+      source: "농지은행 · 2026년 12월 2일",
+      alt: "농지연금 월지급금 조회 뒤 신청 순서. 신청서, 전화상담, 14일 안 서류, 지사 계약이에요.",
+      caption: "14일이 지나면 그 신청은 취소돼요.",
+    },
+  ],
 };
 
 export function figuresOf(postId: string): Figure[] {

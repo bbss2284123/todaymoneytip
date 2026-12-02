@@ -123,6 +123,16 @@ export const THEME: Record<string, ThumbTheme> = {
 
 /** 글마다 분류 색과 다른 바탕이 필요할 때만. 기존 분류 색과 겹치지 않게 둔다. */
 export const POST_THEME: Record<string, ThumbTheme> = {
+  "farmland-pension-monthly": {
+    from: "#2a160c",
+    to: "#b35c1c",
+    glow: "rgba(255, 200, 150, 0.20)",
+    pillBg: "#fff0e2",
+    pillFg: "#5c2e0c",
+    pillIcon: "house",
+    label: "농지연금",
+    art: { stroke: "#ffe4cc", fill: "#e08948", deep: "#8a4014", paper: "#fff8f1", accent: "#ffe08a" },
+  },
   "hidden-insurance-money": {
     from: "#0b1c2c",
     to: "#1d5f86",
