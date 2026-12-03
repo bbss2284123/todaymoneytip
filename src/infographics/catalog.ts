@@ -2152,6 +2152,59 @@ export const figures: Record<string, Figure[]> = {
       caption: "전화는 1355예요.",
     },
   ],
+  "irp-basic-pension": [
+    {
+      id: "lead",
+      kind: "summary",
+      ratio: "4:5",
+      kicker: "IRP 기초연금",
+      lead: "안 빠져요",
+      rows: [
+        { label: "혼자 선", value: "247만 원", tone: "base" },
+        { label: "부부 선", value: "395만 2,000원", tone: "base" },
+        { label: "금융 공제", value: "2,000만 원", tone: "up" },
+      ],
+      source: mohw,
+      alt: "IRP 기초연금은 이름만으로 탈락하지 않아요. 2026년 소득인정액 선은 혼자 월 247만 원, 부부 월 395만 2,000원이고 금융재산은 2,000만 원까지 빼요.",
+      caption: "선을 넘으면 탈락할 수 있어요.",
+    },
+    {
+      id: "vs",
+      kind: "compare",
+      ratio: "4:5",
+      title: "받는 방식",
+      leftTitle: "매달 연금",
+      rightTitle: "일시금 통장",
+      left: [
+        { text: "연금소득으로 봐요", ok: true },
+        { text: "월 수령액을 넣어요", ok: true },
+        { text: "보험·저축·신탁은 잔액을 빼요", ok: true },
+      ],
+      right: [
+        { text: "금융재산으로 봐요", ok: true },
+        { text: "2,000만 원을 빼요", ok: true },
+        { text: "4%를 곱하고 12로 나눠요", ok: true },
+      ],
+      source: mohw,
+      alt: "IRP 기초연금에서 매달 받는 돈은 연금소득이고, 일시금이 통장에 남으면 금융재산이에요. 금융재산은 2,000만 원을 뺀 뒤 4%를 곱하고 12로 나눠요.",
+      caption: "같은 계좌를 두 칸에 넣지 마세요.",
+    },
+    {
+      id: "flow",
+      kind: "steps",
+      ratio: "4:5",
+      title: "5,000만 원 예시",
+      steps: [
+        { title: "잔액", detail: "5,000만 원" },
+        { title: "공제", detail: "2,000만 원" },
+        { title: "남는 돈", detail: "3,000만 원" },
+        { title: "한 달", detail: "10만 원" },
+      ],
+      source: mohw,
+      alt: "IRP 기초연금 금융재산 예시. 5,000만 원에서 2,000만 원을 빼면 3,000만 원이고, 여기에 4%를 곱한 뒤 12로 나누면 월 10만 원이에요.",
+      caption: "다른 소득과 빚은 없는 예시예요.",
+    },
+  ],
 };
 
 export function figuresOf(postId: string): Figure[] {

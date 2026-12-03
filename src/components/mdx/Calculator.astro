@@ -3,7 +3,7 @@ import housing from "../../data/housing-pension-2026-03-01.json";
 import { formulaMeta } from "../../lib/formulas";
 
 interface Props {
-  preset: "pension-timing" | "severance" | "health" | "housing" | "living-gap" | "pension-credit" | "card-deduction" | "deposit" | "kpass" | "isa-transfer" | "isa-limit" | "monthly-dividend" | "refinance" | "parents-pension" | "private-pension";
+  preset: "pension-timing" | "severance" | "health" | "housing" | "living-gap" | "pension-credit" | "card-deduction" | "deposit" | "kpass" | "isa-transfer" | "isa-limit" | "monthly-dividend" | "refinance" | "parents-pension" | "private-pension" | "irp-basic";
 }
 const { preset } = Astro.props;
 const meta = formulaMeta[preset];
@@ -333,11 +333,35 @@ const prices = housing.pricesWon.join(",");
       </div>
     </>
   )}
+  {preset === "irp-basic" && (
+    <>
+      <label class="calc-field">금융재산 잔액
+        <input inputmode="numeric" data-input="finance" value="50000000" />
+      </label>
+      <div class="stepper">
+        <button type="button" data-field="finance" data-step="-10000000">−</button>
+        <output data-show="finance">5,000만 원</output>
+        <button type="button" data-field="finance" data-step="10000000">+</button>
+      </div>
+      <div class="choice-row">
+        <button type="button" class="choice" data-finance="30000000">3,000만 원</button>
+        <button type="button" class="choice" data-finance="50000000" aria-pressed="true">5,000만 원</button>
+      </div>
+      <label class="calc-field">매달 받는 연금
+        <input inputmode="numeric" data-input="pensionMonth" value="0" />
+      </label>
+      <div class="stepper">
+        <button type="button" data-field="pensionMonth" data-step="-100000">−</button>
+        <output data-show="pensionMonth">0원</output>
+        <button type="button" data-field="pensionMonth" data-step="100000">+</button>
+      </div>
+    </>
+  )}
   <p class="calc-result" data-result></p>
   <p>{meta.meaning}</p>
 </section>
 <script>
-  import { cardDeduction, depositInterest, healthPremium, housingPension, isaContributionRoom, isaTransfer, kpassRefund, livingGap, monthlyDividendPrincipal, parentsPensionIncome, pensionCredit, pensionTiming, plainMoney, privatePensionTaxChoice, refinanceFirstYear, severanceTax } from "../../lib/formulas";
+  import { cardDeduction, depositInterest, healthPremium, housingPension, irpBasicIncome, isaContributionRoom, isaTransfer, kpassRefund, livingGap, monthlyDividendPrincipal, parentsPensionIncome, pensionCredit, pensionTiming, plainMoney, privatePensionTaxChoice, refinanceFirstYear, severanceTax } from "../../lib/formulas";
   import type { KpassCard, KpassGroup, KpassRegion } from "../../lib/formulas";
 
   const money = (value: number) => plainMoney(value);
@@ -376,12 +400,14 @@ const prices = housing.pricesWon.join(",");
       remainDen: 3,
       taxable: 5_166_667,
       pension: 18_000_000,
+      finance: 50_000_000,
+      pensionMonth: 0,
       highBracket: false,
       kgroup: "general" as KpassGroup,
       kregion: "capital" as KpassRegion,
       kcard: "normal" as KpassCard,
     };
-    type MoneyKey = "monthly" | "income" | "annual" | "spend" | "savings" | "irp" | "salary" | "credit" | "debit" | "principal" | "rateTenth" | "fare" | "rides" | "transfer" | "contributed" | "goal" | "yieldTenth" | "balance" | "gapTenth" | "feeTenth" | "taxable" | "pension";
+    type MoneyKey = "monthly" | "income" | "annual" | "spend" | "savings" | "irp" | "salary" | "credit" | "debit" | "principal" | "rateTenth" | "fare" | "rides" | "transfer" | "contributed" | "goal" | "yieldTenth" | "balance" | "gapTenth" | "feeTenth" | "taxable" | "pension" | "finance" | "pensionMonth";
     if (preset === "isa-limit") state.years = 1;
     const result = box.querySelector("[data-result]");
     const paint = () => {
@@ -417,6 +443,11 @@ const prices = housing.pricesWon.join(",");
         if (key === "feeTenth") node.textContent = `수수료율 예시 ${(state.feeTenth / 10).toFixed(1)}%`;
         if (key === "taxable") node.textContent = money(state.taxable);
         if (key === "pension") node.textContent = money(state.pension);
+        if (key === "finance") node.textContent = money(state.finance);
+        if (key === "pensionMonth") node.textContent = money(state.pensionMonth);
+      });
+      box.querySelectorAll("[data-finance]").forEach((button) => {
+        button.setAttribute("aria-pressed", button.getAttribute("data-finance") === String(state.finance) ? "true" : "false");
       });
       box.querySelectorAll("[data-taxable]").forEach((button) => {
         button.setAttribute("aria-pressed", button.getAttribute("data-taxable") === String(state.taxable) ? "true" : "false");
@@ -503,6 +534,9 @@ const prices = housing.pricesWon.join(",");
       if (preset === "private-pension") {
         result.textContent = privatePensionTaxChoice({ pension: state.pension, highBracket: state.highBracket }).sentence;
       }
+      if (preset === "irp-basic") {
+        result.textContent = irpBasicIncome({ balance: state.finance, monthly: state.pensionMonth }).sentence;
+      }
     };
     box.addEventListener("input", (event) => {
       const target = event.target as HTMLInputElement;
@@ -556,6 +590,9 @@ const prices = housing.pricesWon.join(",");
       }
       if (target.dataset.pension) {
         state.pension = Math.max(0, Number(target.dataset.pension));
+      }
+      if (target.dataset.finance) {
+        state.finance = Math.max(0, Number(target.dataset.finance));
       }
       if (target.dataset.bracket === "low" || target.dataset.bracket === "high") {
         state.highBracket = target.dataset.bracket === "high";

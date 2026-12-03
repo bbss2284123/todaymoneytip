@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { cardDeduction, depositInterest, housingPension, isaContributionRoom, isaTransfer, kpassRefund, monthlyDividendPrincipal, parentsPensionIncome, pensionCredit, pensionTiming, privatePensionTaxChoice, refinanceFirstYear, severanceTax } from "../src/lib/formulas";
+import { cardDeduction, depositInterest, housingPension, irpBasicIncome, isaContributionRoom, isaTransfer, kpassRefund, monthlyDividendPrincipal, parentsPensionIncome, pensionCredit, pensionTiming, privatePensionTaxChoice, refinanceFirstYear, severanceTax } from "../src/lib/formulas";
 
 test("퇴직소득 1억 원 20년 예시", () => {
   const tax = severanceTax({ income: 100_000_000, years: 20 });
@@ -175,4 +175,13 @@ test("사적연금 1,800만 원은 다른 소득이 없으면 종합과세 소�
   const high = privatePensionTaxChoice({ pension: 18_000_000, highBracket: true });
   assert.equal(high.comprehensive, 3_955_000);
   assert.equal(privatePensionTaxChoice({ pension: 15_000_000, highBracket: false }).over, false);
+});
+
+test("금융재산 5,000만 원은 월 10만 원, 3,000만 원은 33,333원", () => {
+  const row = irpBasicIncome({ balance: 50_000_000, monthly: 0 });
+  assert.equal(row.converted, 100_000);
+  assert.equal(row.added, 100_000);
+  assert.equal(irpBasicIncome({ balance: 30_000_000, monthly: 0 }).converted, 33_333);
+  assert.equal(irpBasicIncome({ balance: 20_000_000, monthly: 0 }).converted, 0);
+  assert.equal(irpBasicIncome({ balance: 50_000_000, monthly: 300_000 }).added, 400_000);
 });

@@ -510,6 +510,28 @@ export function parentsPensionIncome(input: { taxable: number }): {
   return { taxable, deduction, income, eligible, sentence };
 }
 
+/** 기초연금법 시행규칙 제4조 제2항 연 100분의 4, 고시 제9조 금융재산 2,000만 원. 월액은 12로 나눈 뒤 원 미만은 버린다. */
+export const BASIC_FINANCE_DEDUCTION = 20_000_000;
+export const BASIC_PROPERTY_RATE = 0.04;
+
+export function irpBasicIncome(input: { balance: number; monthly: number }): {
+  converted: number;
+  pension: number;
+  added: number;
+  sentence: string;
+} {
+  const balance = Math.max(0, Math.floor(input.balance));
+  const pension = Math.max(0, Math.floor(input.monthly));
+  const base = Math.max(0, balance - BASIC_FINANCE_DEDUCTION);
+  const converted = Math.floor((base * BASIC_PROPERTY_RATE) / 12);
+  const added = converted + pension;
+  const sentence =
+    pension > 0
+      ? `잔액 환산은 월 ${plainMoney(converted)}이고, 연금 월액 ${plainMoney(pension)}을 더하면 월 ${plainMoney(added)}이에요. 같은 계좌를 둘 다 넣지 마세요.`
+      : `잔액에서 2,000만 원을 빼고 연 4%를 12로 나누면 월 ${plainMoney(converted)}이에요.`;
+  return { converted, pension, added, sentence };
+}
+
 export const formulaMeta = {
   "pension-timing": {
     baseDate: "2026-10-28",
@@ -585,5 +607,10 @@ export const formulaMeta = {
     baseDate: "2026-12-03",
     oneLiner: "1,500만 원을 넘으면 그 연금 전체에 소득세 15%와 지방소득세 1.5%를 곱해요. 종합과세는 공제 뒤 기본세율이에요.",
     meaning: "다른 소득 없음은 본인 기본공제 150만 원만 뺀 소득세예요. 35% 구간은 연금소득금액 전부가 그 세율에 있고, 1억 5,000만 원을 넘지 않을 때예요. 세액공제와 이미 뗀 세금은 없어요.",
+  },
+  "irp-basic": {
+    baseDate: "2026-12-04",
+    oneLiner: "금융재산에서 2,000만 원을 뺀 뒤 연 4%를 12로 나눠요. 매달 받는 연금은 그 금액 그대로 더해요.",
+    meaning: "집, 빚, 다른 소득은 빠져 있어요. 연금저축 잔액과 통장 잔액용이에요. 연금을 받는 계좌는 월액만 넣으세요.",
   },
 } as const;
