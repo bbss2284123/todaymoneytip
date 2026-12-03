@@ -988,6 +988,38 @@
         }
       ],
       "factsHashAtStyleEdit": "455feba5fd1fb2a7fd12583adfef1828cf5691cd82a698b71089e65f48ba6b19"
+    },
+    "irp-basic-pension": {
+      "stage": "scheduled",
+      "keyword": "IRP 기초연금",
+      "history": [
+        {
+          "stage": "facts",
+          "at": "2026-12-03T22:52:07.315Z",
+          "note": "키워드 대기열"
+        },
+        {
+          "stage": "draft",
+          "at": "2026-12-03T22:52:07.316Z"
+        },
+        {
+          "stage": "content-edit",
+          "at": "2026-12-03T22:52:07.317Z"
+        },
+        {
+          "stage": "style-edit",
+          "at": "2026-12-03T22:52:07.317Z"
+        },
+        {
+          "stage": "check",
+          "at": "2026-12-03T22:52:07.317Z"
+        },
+        {
+          "stage": "scheduled",
+          "at": "2026-12-03T22:52:07.318Z"
+        }
+      ],
+      "factsHashAtStyleEdit": "66d1c2f8d9ffd997b46a3905b5751b119aa55e83590b9f6b799f0ec106c07dae"
     }
   }
 }

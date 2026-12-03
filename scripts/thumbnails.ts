@@ -102,6 +102,9 @@ const cards: Record<string, Omit<ThumbInput, "title" | "keyword" | "category" | 
   "nps-dependent-pension": {
     caption: "연 306,630원",
   },
+  "irp-basic-pension": {
+    caption: "선 넘으면 탈락할 수 있어요",
+  },
 };
 
 const explainers: Record<string, { title: string; rows: { left: string; right: string }[] }> = {
