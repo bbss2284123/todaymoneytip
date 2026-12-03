@@ -956,6 +956,38 @@
         }
       ],
       "factsHashAtStyleEdit": "aa3965f83d40d4a5a1696ea2f5431f797fde7cad51eee7a9a094b747733e9d70"
+    },
+    "nps-dependent-pension": {
+      "stage": "scheduled",
+      "keyword": "국민연금 부양가족연금액",
+      "history": [
+        {
+          "stage": "facts",
+          "at": "2026-12-03T01:54:39.625Z",
+          "note": "국민연금공단 급여 안내, 2026 100문 100답, 국민연금법 제52조 확인"
+        },
+        {
+          "stage": "draft",
+          "at": "2026-12-03T01:54:39.628Z"
+        },
+        {
+          "stage": "content-edit",
+          "at": "2026-12-03T01:54:39.628Z"
+        },
+        {
+          "stage": "style-edit",
+          "at": "2026-12-03T01:54:39.629Z"
+        },
+        {
+          "stage": "check",
+          "at": "2026-12-03T01:54:39.630Z"
+        },
+        {
+          "stage": "scheduled",
+          "at": "2026-12-03T01:54:39.630Z"
+        }
+      ],
+      "factsHashAtStyleEdit": "455feba5fd1fb2a7fd12583adfef1828cf5691cd82a698b71089e65f48ba6b19"
     }
   }
 }

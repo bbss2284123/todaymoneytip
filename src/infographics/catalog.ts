@@ -2085,6 +2085,73 @@ export const figures: Record<string, Figure[]> = {
       caption: "1,800만 원 예시의 소득세예요. 분리 합계는 297만 원이에요.",
     },
   ],
+  "nps-dependent-pension": [
+    {
+      id: "nps-dependent-pension-amount-table",
+      kind: "summary",
+      ratio: "4:5",
+      kicker: "2026년 연 금액",
+      lead: "306,630원",
+      rows: [
+        { label: "배우자", value: "306,630원", tone: "up" },
+        { label: "자녀 1명", value: "204,360원", tone: "base" },
+        { label: "부모 1명", value: "204,360원", tone: "base" },
+      ],
+      source: "국민연금공단",
+      alt: "국민연금 부양가족연금액 2026년 연 금액표. 배우자 306,630원, 자녀와 부모는 1명당 204,360원이에요.",
+      caption: "연 금액이에요. 월 금액은 다음 그림이에요.",
+    },
+    {
+      id: "nps-dependent-pension-monthly-bars",
+      kind: "bar",
+      ratio: "1:1",
+      title: "2026년 월 금액",
+      bars: [
+        { label: "배우자", value: "25,550원", amount: 25550, tone: "up" },
+        { label: "자녀", value: "17,030원", amount: 17030, tone: "base" },
+        { label: "부모", value: "17,030원", amount: 17030, tone: "base" },
+      ],
+      source: "국민연금공단",
+      alt: "국민연금 부양가족연금액 월 금액. 배우자 25,550원, 자녀와 부모는 1명당 17,030원이에요.",
+      caption: "공단이 적은 2026년 월 금액이에요.",
+    },
+    {
+      id: "nps-dependent-pension-who-compare",
+      kind: "compare",
+      ratio: "4:5",
+      title: "누가 들어가나요",
+      leftTitle: "들어감",
+      rightTitle: "빠짐",
+      left: [
+        { text: "배우자", ok: true },
+        { text: "19세 미만 자녀", ok: true },
+        { text: "나이 된 부모", ok: true },
+      ],
+      right: [
+        { text: "본인 연금", ok: false },
+        { text: "두 집 동시", ok: false },
+        { text: "감액 기간", ok: false },
+      ],
+      source: "국민연금법 · 국민연금공단",
+      alt: "국민연금 부양가족연금액 대상과 제외. 본인 연금을 받거나 두 집에 동시에 오르면 빠져요.",
+      caption: "장애 기준에 있으면 나이와 별도로 봐요.",
+    },
+    {
+      id: "nps-dependent-pension-apply-steps",
+      kind: "steps",
+      ratio: "4:5",
+      title: "신청",
+      steps: [
+        { title: "증명서", detail: "가족관계" },
+        { title: "생계", detail: "생계 서류" },
+        { title: "제출", detail: "지사나 우편" },
+        { title: "전화", detail: "1355" },
+      ],
+      source: "국민연금공단",
+      alt: "국민연금 부양가족연금액 신청 순서. 가족관계증명서류와 생계 서류를 지사나 우편으로 내요.",
+      caption: "전화는 1355예요.",
+    },
+  ],
 };
 
 export function figuresOf(postId: string): Figure[] {

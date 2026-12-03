@@ -99,6 +99,9 @@ const cards: Record<string, Omit<ThumbInput, "title" | "keyword" | "category" | 
   "private-pension-15m-tax": {
     caption: "다른 소득부터 보세요",
   },
+  "nps-dependent-pension": {
+    caption: "연 306,630원",
+  },
 };
 
 const explainers: Record<string, { title: string; rows: { left: string; right: string }[] }> = {
@@ -252,6 +255,9 @@ async function main() {
         }
         if (id === "private-pension-15m-tax") {
           writeFileSync(path.join(dir, "private-pension-15m-tax-og.webp"), await sharp(png).webp({ quality: 78 }).toBuffer());
+        }
+        if (id === "nps-dependent-pension") {
+          writeFileSync(path.join(dir, "nps-dependent-pension-og.webp"), await sharp(png).webp({ quality: 78 }).toBuffer());
         }
         const discover = await renderThumb({ ...base, style, width: 1200, height: 675 });
         writeFileSync(path.join(dir, "discover.png"), discover);
