@@ -108,6 +108,9 @@ const cards: Record<string, Omit<ThumbInput, "title" | "keyword" | "category" | 
   "severance-pay-deadline": {
     caption: "늦으면 연 20%",
   },
+  "nps-voluntary-continued": {
+    caption: "60세 넘어도 더 낼 수 있어요",
+  },
 };
 
 const explainers: Record<string, { title: string; rows: { left: string; right: string }[] }> = {
