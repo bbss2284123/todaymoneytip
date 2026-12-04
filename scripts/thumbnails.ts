@@ -105,6 +105,9 @@ const cards: Record<string, Omit<ThumbInput, "title" | "keyword" | "category" | 
   "irp-basic-pension": {
     caption: "선 넘으면 탈락할 수 있어요",
   },
+  "severance-pay-deadline": {
+    caption: "늦으면 연 20%",
+  },
 };
 
 const explainers: Record<string, { title: string; rows: { left: string; right: string }[] }> = {

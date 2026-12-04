@@ -2205,6 +2205,73 @@ export const figures: Record<string, Figure[]> = {
       caption: "다른 소득과 빚은 없는 예시예요.",
     },
   ],
+  "severance-pay-deadline": [
+    {
+      id: "severance-pay-deadline-summary",
+      kind: "summary",
+      ratio: "1:1",
+      kicker: "퇴직금 지급기한",
+      lead: "14일",
+      rows: [
+        { label: "줘야 하는 날", value: "14일째", tone: "base" },
+        { label: "그다음 날", value: "연 20%", tone: "down" },
+        { label: "1년", value: "365일", tone: "base" },
+      ],
+      source: "근로기준법",
+      alt: "퇴직금 지급기한은 14일째까지이고, 그다음 날부터 연 20%를 365일로 나누어 지연이자를 계산해요.",
+      caption: "일시금 기준이에요.",
+    },
+    {
+      id: "severance-pay-deadline-dates",
+      kind: "timeline",
+      ratio: "4:5",
+      title: "10월 30일 퇴직",
+      marks: [
+        { label: "1일째", detail: "10월 30일" },
+        { label: "14일째", detail: "11월 12일" },
+        { label: "그다음 날", detail: "11월 13일" },
+      ],
+      source: "고용노동부",
+      alt: "퇴직금 지급기한 예시. 10월 30일을 1일로 세면 14일째는 11월 12일이고, 11월 13일부터 지연이자예요.",
+      caption: "상담 예시와 같은 세기예요.",
+    },
+    {
+      id: "severance-pay-deadline-account",
+      kind: "compare",
+      ratio: "4:5",
+      title: "돈이 가는 곳",
+      leftTitle: "퇴직금·DB",
+      rightTitle: "DC 계좌",
+      left: [
+        { text: "14일 안에", ok: true },
+        { text: "지정한 IRP", ok: true },
+        { text: "없으면 본인 계좌", ok: true },
+      ],
+      right: [
+        { text: "쌓인 돈은 이전", ok: true },
+        { text: "미납은 14일", ok: true },
+        { text: "이자 10% 뒤 20%", ok: true },
+      ],
+      source: "퇴직급여법",
+      alt: "퇴직금 지급기한 안에 퇴직금과 확정급여형은 지정한 IRP로 가고, 확정기여형은 미납 부담금이 14일, 이자는 연 10% 다음 연 20%예요.",
+      caption: "연금으로 나누는 급여는 이자 조항 밖이에요.",
+    },
+    {
+      id: "severance-pay-deadline-steps",
+      kind: "steps",
+      ratio: "4:5",
+      title: "안 나오면",
+      steps: [
+        { title: "날짜", detail: "14일 확인" },
+        { title: "회사", detail: "입금일을 물음" },
+        { title: "진정", detail: "노동포털" },
+        { title: "전화", detail: "1350" },
+      ],
+      source: "고용노동부",
+      alt: "퇴직금 지급기한이 지나도 안 나오면 회사에 묻고, 노동포털에서 진정을 넣어요. 전화는 1350이에요.",
+      caption: "고소는 관할 관서 방문이에요.",
+    },
+  ],
 };
 
 export function figuresOf(postId: string): Figure[] {

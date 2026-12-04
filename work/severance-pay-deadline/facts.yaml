@@ -1,0 +1,50 @@
+id: severance-pay-deadline
+facts:
+  - id: F1
+    value: "근로기준법 제36조. 지급 사유가 발생한 때부터 14일 이내. 특별한 사정이 있으면 당사자 합의로 기일 연장. 시행 2026년 10월 8일."
+    source: "https://www.law.go.kr/LSW/lsLawLinkInfo.do?chrClsCd=010202&lsJoLnkSeq=1012828349"
+    checkedAt: "2026-12-04T10:45:00+09:00"
+  - id: F2
+    value: "퇴직급여법 제9조. 퇴직금은 지급사유가 발생한 날부터 14일 이내. 합의로 연장 가능. 지정한 IRP로 이전. 지정하지 않으면 본인 명의 IRP. 제17조 확정급여형은 14일 이내 적립금 범위에서 IRP로 지급하고 부족분은 14일 이내. 제20조 확정기여형 미납 부담금은 사유 발생일부터 14일 이내. 이전 일수는 제20조 제6항 제7항에 없음."
+    source: "https://www.law.go.kr/LSW/lsInfoR.do?chrClsCd=010202&efYd=20260918&lsiSeq=284455"
+    checkedAt: "2026-12-04T10:45:00+09:00"
+  - id: F3
+    value: "시행령 제11조. 미납 부담금 이자는 납입 기한 다음 날부터 퇴직일 14일째까지 연 10%, 그다음 날부터 납입일까지 연 20%. 시행령 제3조의2 예외는 55세 이후 퇴직, 고시 금액 이하, 사망, 취업 체류 외국인 출국, 다른 법령의 공제. 일부 공제 후 남은 돈은 IRP."
+    source: "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&efYd=20260324&lsiSeq=284693"
+    checkedAt: "2026-12-04T10:45:00+09:00"
+  - id: F4
+    value: "고시 금액은 300만 원 이하. 2026년 9월 1일 시행. 고용노동부고시 제2026-65호."
+    source: "https://www.law.go.kr/LSW/flDownload.do?flSeq=169195253"
+    checkedAt: "2026-12-04T10:45:00+09:00"
+  - id: F5
+    value: "근로기준법 제37조. 일시금만. 지급 사유가 발생한 날부터 14일이 되는 날의 다음 날부터 지급일까지. 법문은 연 40% 이내. 시행령 제17조는 연 20%. 제107조와 퇴직급여법 제43조는 5년 이하 징역 또는 5천만 원 이하 벌금. 처벌 불원 시 공소 제외, 명단 공개 체불 사업주 예외."
+    source: "https://www.law.go.kr/LSW/lsLawLinkInfo.do?chrClsCd=010202&lsJoLnkSeq=1000610260"
+    checkedAt: "2026-12-04T10:45:00+09:00"
+  - id: F6
+    value: "시행령 제18조. 지연이자 제외는 임금채권보장법 제7조 제1호부터 제3호, 회생 파산 등 법령상 자금 확보가 어려운 경우, 법원이나 노동위원회에서 존부를 다투는 것이 적절한 경우, 그에 준하는 사유. 그 기간만 제외."
+    source: "https://www.law.go.kr/LSW/lsLinkProc.do?chrClsCd=010202&joNo=001800&lsNm=%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&mode=11"
+    checkedAt: "2026-12-04T10:45:00+09:00"
+  - id: F7
+    value: "상담 예시. 퇴직일 7월 31일을 1일로 세면 14일째는 8월 13일, 8월 14일부터 문제. 같은 세기로 10월 30일 1일째, 11월 12일 14일째, 11월 13일 그다음 날. 쉬는 날 연장 여부는 확인하지 못함."
+    source: "https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202212151722305871000"
+    checkedAt: "2026-12-04T10:45:00+09:00"
+  - id: F8
+    value: "지연이자 산식은 미납금 곱하기 지연이자율 곱하기 미납일수 나누기 365일. 합의로 기한을 미뤄도 지연이자는 발생한다고 상담. 지연이자는 민사 청구. 대한법률구조공단 132. 예시 입력 2,000만 원, 30일, 20%, 365. 2,000만 원 곱하기 20%는 400만 원. 400만 원 곱하기 30 나누기 365는 328,767원이고 1원 미만은 남음."
+    source: "https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202404291041218450435"
+    checkedAt: "2026-12-04T10:45:00+09:00"
+  - id: F9
+    value: "진정은 노동포털 또는 사업장 소재지 관할 지방고용노동관서 방문. 고소는 방문. 처리 기간 25일, 토요일과 공휴일 제외. 전화 1350, 평일 9시부터 18시, 유료. 확인일 2026-12-04, 본문 2026년 12월 4일."
+    source: "https://labor.moel.go.kr/minwonApply/minwonFormat.do?searchVal=SN001"
+    checkedAt: "2026-12-04T10:45:00+09:00"
+  - id: F10
+    value: "간이대지급금은 근로복지공단 청구. 전화 1588-0075. 퇴직자 상한 1,000만 원, 임금 등 700만 원, 퇴직급여 700만 원. 최종 3개월분 임금, 최종 3년 퇴직급여. 체불 확인서는 퇴직 다음 날부터 1년 안에 진정. 판결은 2년 안에 소송. 도산 표 50세 이상 60세 미만 330만 원, 60세 이상 230만 원. 상시 300명 이하. 사실상 도산은 퇴직 다음 날부터 1년. 도산 인정일부터 2년 안에 지방고용노동관서 청구."
+    source: "https://labor.moel.go.kr/minwonSysInfo/wagesolway.do"
+    checkedAt: "2026-12-04T10:45:00+09:00"
+  - id: F11
+    value: "도산대지급금은 최종 6개월분 임금과 최종 3년분 퇴직급여. 최대 3,150만 원. 나이대별 월 상한 또는 연 상한. 간이는 최종 3개월, 상한 1,000만 원, 임금 등 700만 원, 퇴직급여 700만 원. 2026년 8월 20일 시행 보도."
+    source: "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19795"
+    checkedAt: "2026-12-04T10:45:00+09:00"
+  - id: F12
+    value: "임금채권보장법 제7조. 도산은 최종 6개월분 임금과 최종 3년간 퇴직급여. 간이인 제4호 제5호는 최종 3년간의 퇴직급여와 휴업수당 최종 3개월분. 시행 2026년 8월 20일."
+    source: "https://www.law.go.kr/LSW/lsLinkProc.do?joLnkStr=%EC%A0%9C7%EC%A1%B0&lsNm=%EC%9E%84%EA%B8%88%EC%B1%84%EA%B6%8C%EB%B3%B4%EC%9E%A5%EB%B2%95&mode=11"
+    checkedAt: "2026-12-04T10:45:00+09:00"

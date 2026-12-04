@@ -1020,6 +1020,38 @@
         }
       ],
       "factsHashAtStyleEdit": "66d1c2f8d9ffd997b46a3905b5751b119aa55e83590b9f6b799f0ec106c07dae"
+    },
+    "severance-pay-deadline": {
+      "stage": "scheduled",
+      "keyword": "퇴직금 지급기한",
+      "history": [
+        {
+          "stage": "facts",
+          "at": "2026-12-04T01:50:00.000Z",
+          "note": "근로기준법 제36조·제37조, 시행령 제17조, 퇴직급여법, 임금채권보장법, 고용노동부·노동포털 확인"
+        },
+        {
+          "stage": "draft",
+          "at": "2026-12-04T01:50:00.000Z"
+        },
+        {
+          "stage": "content-edit",
+          "at": "2026-12-04T01:50:00.000Z"
+        },
+        {
+          "stage": "style-edit",
+          "at": "2026-12-04T01:50:00.000Z"
+        },
+        {
+          "stage": "check",
+          "at": "2026-12-04T01:50:00.000Z"
+        },
+        {
+          "stage": "scheduled",
+          "at": "2026-12-04T01:50:00.000Z"
+        }
+      ],
+      "factsHashAtStyleEdit": "e2caf1e407e128adcd16f0e27703cff4024422cc51818f959fbf55c95c90c030"
     }
   }
 }
