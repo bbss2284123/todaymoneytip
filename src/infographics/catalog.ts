@@ -2272,6 +2272,57 @@ export const figures: Record<string, Figure[]> = {
       caption: "고소는 관할 관서 방문이에요.",
     },
   ],
+  "nps-voluntary-continued": [
+    {
+      id: "nps-voluntary-continued-summary",
+      kind: "summary",
+      ratio: "1:1",
+      kicker: "국민연금 임의계속가입",
+      lead: "65세 전까지",
+      rows: [
+        { label: "신청 시작", value: "60세", tone: "base" },
+        { label: "마감", value: "65세 생일 전날", tone: "base" },
+        { label: "2026 보험료", value: "9.5%", tone: "base" },
+      ],
+      source: "국민연금공단",
+      alt: "국민연금 임의계속가입 신청은 60세부터 65세 생일 전날까지이고, 2026년 보험료는 기준소득월액의 9.5%예요.",
+      caption: "노령연금을 받는 중이면 신청이 안 돼요.",
+    },
+    {
+      id: "nps-voluntary-continued-steps",
+      kind: "steps",
+      ratio: "4:5",
+      title: "신청 순서",
+      steps: [
+        { title: "가입기간", detail: "앱에서 확인" },
+        { title: "신청서", detail: "앱·지사·우편" },
+        { title: "가입", detail: "받아들여진 날" },
+        { title: "납부", detail: "매달 9.5%" },
+      ],
+      source: "국민연금공단",
+      alt: "국민연금 임의계속가입 신청 순서. 가입기간 확인, 신청서 제출, 가입, 매달 9.5% 납부예요.",
+      caption: "모르면 1355에 물어보세요.",
+    },
+    {
+      id: "nps-voluntary-continued-premium",
+      kind: "compare",
+      ratio: "4:5",
+      title: "보험료 누가 내나",
+      leftTitle: "60세 전 회사",
+      rightTitle: "임의계속",
+      left: [
+        { text: "회사가 절반", ok: true },
+        { text: "나는 절반", ok: true },
+      ],
+      right: [
+        { text: "9.5% 모두 본인", ok: true },
+        { text: "41만~659만 원 기준", ok: true },
+      ],
+      source: "국민연금공단",
+      alt: "국민연금 임의계속가입 보험료 비교. 회사 다닐 때는 회사가 절반을 내지만, 임의계속가입은 9.5%를 모두 본인이 내요.",
+      caption: "2026년 보험료율 기준이에요.",
+    },
+  ],
 };
 
 export function figuresOf(postId: string): Figure[] {

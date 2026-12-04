@@ -65,6 +65,7 @@ const BY_POST: Record<string, Motif> = {
   "nps-dependent-pension": "coins",
   "irp-basic-pension": "split",
   "severance-pay-deadline": "calendar",
+  "nps-voluntary-continued": "clipboard",
 };
 
 const BY_CATEGORY: Record<string, Motif> = {

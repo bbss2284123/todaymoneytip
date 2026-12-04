@@ -1052,6 +1052,38 @@
         }
       ],
       "factsHashAtStyleEdit": "e2caf1e407e128adcd16f0e27703cff4024422cc51818f959fbf55c95c90c030"
+    },
+    "nps-voluntary-continued": {
+      "stage": "scheduled",
+      "keyword": "국민연금 임의계속가입 신청",
+      "history": [
+        {
+          "stage": "facts",
+          "at": "2026-12-04T22:55:00.000Z",
+          "note": "국민연금공단 임의계속가입 안내, 2026 가입자 안내서(보험료율 9.5%, 기준소득월액 41만~659만 원) 확인"
+        },
+        {
+          "stage": "draft",
+          "at": "2026-12-04T22:55:00.000Z"
+        },
+        {
+          "stage": "content-edit",
+          "at": "2026-12-04T22:55:00.000Z"
+        },
+        {
+          "stage": "style-edit",
+          "at": "2026-12-04T22:55:00.000Z"
+        },
+        {
+          "stage": "check",
+          "at": "2026-12-04T22:55:00.000Z"
+        },
+        {
+          "stage": "scheduled",
+          "at": "2026-12-04T22:55:00.000Z"
+        }
+      ],
+      "factsHashAtStyleEdit": "76a0820fdc2ebd8bb295ca841c89ddd4ffbf8d982f184c2e48dd808183469bb7"
     }
   }
 }
