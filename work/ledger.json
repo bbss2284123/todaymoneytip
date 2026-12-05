@@ -1116,6 +1116,38 @@
         }
       ],
       "factsHashAtStyleEdit": "e80a1c158833ef8a44a38fbf24fc42c4771ae4c6b36464ba0d6f9466f80b3e8f"
+    },
+    "basic-pension-couple-reduction": {
+      "stage": "scheduled",
+      "keyword": "기초연금 부부감액",
+      "history": [
+        {
+          "stage": "facts",
+          "at": "2026-12-05T22:55:00.000Z",
+          "note": "기초연금 누리집 기초연금액 감액·대상자 안내·2026년 기준연금액 공지, 정부24 기초연금, 국회 개정안 논의 기사 확인"
+        },
+        {
+          "stage": "draft",
+          "at": "2026-12-05T22:55:00.000Z"
+        },
+        {
+          "stage": "content-edit",
+          "at": "2026-12-05T22:55:00.000Z"
+        },
+        {
+          "stage": "style-edit",
+          "at": "2026-12-05T22:55:00.000Z"
+        },
+        {
+          "stage": "check",
+          "at": "2026-12-05T22:55:00.000Z"
+        },
+        {
+          "stage": "scheduled",
+          "at": "2026-12-05T22:55:00.000Z"
+        }
+      ],
+      "factsHashAtStyleEdit": "8eee837729395428beca412a65958803edd2537c2ab4a29307f25c35769d11f6"
     }
   }
 }
