@@ -2323,6 +2323,57 @@ export const figures: Record<string, Figure[]> = {
       caption: "2026년 보험료율 기준이에요.",
     },
   ],
+  "pension-savings-surrender": [
+    {
+      id: "pension-savings-surrender-summary",
+      kind: "summary",
+      ratio: "1:1",
+      kicker: "연금저축 해지 세금",
+      lead: "공제분과 수익만",
+      rows: [
+        { label: "공제 안 받은 원금", value: "세금 없음", tone: "base" },
+        { label: "공제받은 돈·수익", value: "16.5%", tone: "base" },
+        { label: "부득이한 사유", value: "5.5% 이하", tone: "base" },
+      ],
+      source: "국세청",
+      alt: "연금저축 해지 세금은 공제 안 받은 원금은 없고, 공제받은 돈과 수익에 16.5%, 부득이한 사유면 5.5% 이하예요.",
+      caption: "통장 잔액 전체에 붙는 세금이 아니에요.",
+    },
+    {
+      id: "pension-savings-surrender-compare",
+      kind: "compare",
+      ratio: "4:5",
+      title: "해지 사유별 세금",
+      leftTitle: "그냥 해지",
+      rightTitle: "부득이한 사유",
+      left: [
+        { text: "기타소득세 16.5%", ok: false },
+        { text: "800만 원이면 132만 원", ok: false },
+      ],
+      right: [
+        { text: "연금소득세 5.5% 이하", ok: true },
+        { text: "800만 원이면 44만 원", ok: true },
+      ],
+      source: "국세청",
+      alt: "연금저축 해지 세금 비교. 그냥 해지하면 16.5%로 800만 원에 132만 원, 부득이한 사유면 5.5% 이하로 44만 원이에요.",
+      caption: "70세 미만 기준 예시예요.",
+    },
+    {
+      id: "pension-savings-surrender-steps",
+      kind: "steps",
+      ratio: "4:5",
+      title: "해지 전 순서",
+      steps: [
+        { title: "공제확인서", detail: "홈택스 발급" },
+        { title: "원금 확인", detail: "공제 안 받은 돈" },
+        { title: "사유 확인", detail: "부득이한지" },
+        { title: "신청", detail: "금융회사" },
+      ],
+      source: "국세청",
+      alt: "연금저축 해지 세금 줄이는 순서. 홈택스 공제확인서 발급, 공제 안 받은 원금 확인, 부득이한 사유 확인, 금융회사 신청이에요.",
+      caption: "부득이한 사유는 6개월 안에 서류를 내요.",
+    },
+  ],
 };
 
 export function figuresOf(postId: string): Figure[] {

@@ -111,6 +111,9 @@ const cards: Record<string, Omit<ThumbInput, "title" | "keyword" | "category" | 
   "nps-voluntary-continued": {
     caption: "60세 넘어도 더 낼 수 있어요",
   },
+  "pension-savings-surrender": {
+    caption: "공제 안 받은 원금은 세금 없어요",
+  },
 };
 
 const explainers: Record<string, { title: string; rows: { left: string; right: string }[] }> = {

@@ -1084,6 +1084,38 @@
         }
       ],
       "factsHashAtStyleEdit": "76a0820fdc2ebd8bb295ca841c89ddd4ffbf8d982f184c2e48dd808183469bb7"
+    },
+    "pension-savings-surrender": {
+      "stage": "scheduled",
+      "keyword": "연금저축 해지 세금",
+      "history": [
+        {
+          "stage": "facts",
+          "at": "2026-12-05T02:05:00.000Z",
+          "note": "국세청 연금소득 원천징수세율·연금계좌 인출순서·세액공제율, 국세상담센터 해지 Q&A, 소득세법 제129조, 지방세법 제103조의13 확인"
+        },
+        {
+          "stage": "draft",
+          "at": "2026-12-05T02:05:00.000Z"
+        },
+        {
+          "stage": "content-edit",
+          "at": "2026-12-05T02:05:00.000Z"
+        },
+        {
+          "stage": "style-edit",
+          "at": "2026-12-05T02:05:00.000Z"
+        },
+        {
+          "stage": "check",
+          "at": "2026-12-05T02:05:00.000Z"
+        },
+        {
+          "stage": "scheduled",
+          "at": "2026-12-05T02:05:00.000Z"
+        }
+      ],
+      "factsHashAtStyleEdit": "e80a1c158833ef8a44a38fbf24fc42c4771ae4c6b36464ba0d6f9466f80b3e8f"
     }
   }
 }
