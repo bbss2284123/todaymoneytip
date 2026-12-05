@@ -2374,6 +2374,55 @@ export const figures: Record<string, Figure[]> = {
       caption: "부득이한 사유는 6개월 안에 서류를 내요.",
     },
   ],
+  "basic-pension-couple-reduction": [
+    {
+      id: "basic-pension-couple-reduction-summary",
+      kind: "summary",
+      ratio: "1:1",
+      kicker: "기초연금 부부감액",
+      lead: "둘 다 받으면 각자 20%",
+      rows: [
+        { label: "혼자 최고", value: "349,700원", tone: "base" },
+        { label: "부부 한 사람", value: "279,760원", tone: "down" },
+        { label: "부부 합계", value: "559,520원", tone: "base" },
+      ],
+      source: mohw,
+      alt: "기초연금 부부감액 요약. 2026년 혼자 최고 349,700원, 부부가 둘 다 받으면 한 사람 279,760원, 합계 559,520원이에요.",
+      caption: "다른 감액이 없을 때 최고액이에요.",
+    },
+    {
+      id: "basic-pension-couple-reduction-bars",
+      kind: "bar",
+      ratio: "1:1",
+      title: "부부 합계 비교",
+      bars: [
+        { label: "감액 전", value: "699,400원", amount: 699400, tone: "base" },
+        { label: "감액 후", value: "559,520원", amount: 559520, tone: "down" },
+      ],
+      source: mohw,
+      alt: "기초연금 부부감액 전 두 사람 합계 699,400원과 감액 후 559,520원을 비교한 막대예요.",
+      caption: "차이는 한 달 139,880원이에요.",
+    },
+    {
+      id: "basic-pension-couple-reduction-compare",
+      kind: "compare",
+      ratio: "4:5",
+      title: "부부감액 붙나요",
+      leftTitle: "둘 다 받음",
+      rightTitle: "한 명만 받음",
+      left: [
+        { text: "각자 20% 감액", ok: false },
+        { text: "최소 69,940원", ok: false },
+      ],
+      right: [
+        { text: "부부감액 없음", ok: true },
+        { text: "선은 부부 기준", ok: true },
+      ],
+      source: mohw,
+      alt: "기초연금 부부감액 비교. 둘 다 받으면 각자 20% 감액, 한 명만 받으면 부부감액은 없지만 선정기준액은 부부 기준이에요.",
+      caption: "2026년 기초연금 누리집 기준이에요.",
+    },
+  ],
 };
 
 export function figuresOf(postId: string): Figure[] {

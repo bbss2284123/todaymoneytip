@@ -114,6 +114,9 @@ const cards: Record<string, Omit<ThumbInput, "title" | "keyword" | "category" | 
   "pension-savings-surrender": {
     caption: "공제 안 받은 원금은 세금 없어요",
   },
+  "basic-pension-couple-reduction": {
+    caption: "부부 합계 최고 559,520원",
+  },
 };
 
 const explainers: Record<string, { title: string; rows: { left: string; right: string }[] }> = {
