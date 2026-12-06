@@ -1148,6 +1148,38 @@
         }
       ],
       "factsHashAtStyleEdit": "8eee837729395428beca412a65958803edd2537c2ab4a29307f25c35769d11f6"
+    },
+    "isa-maturity-date": {
+      "stage": "scheduled",
+      "keyword": "ISA 만기일 설정",
+      "history": [
+        {
+          "stage": "facts",
+          "at": "2026-12-06T03:00:00.000Z",
+          "note": "조세특례제한법 제91조의18, 시행령 제93조의4, 금융투자협회 중개형 실무지침, 소득세법 시행령 제118조의2, 재정경제부 2026-09-01 국무회의 보도 확인"
+        },
+        {
+          "stage": "draft",
+          "at": "2026-12-06T03:00:00.000Z"
+        },
+        {
+          "stage": "content-edit",
+          "at": "2026-12-06T03:00:00.000Z"
+        },
+        {
+          "stage": "style-edit",
+          "at": "2026-12-06T03:00:00.000Z"
+        },
+        {
+          "stage": "check",
+          "at": "2026-12-06T03:00:00.000Z"
+        },
+        {
+          "stage": "scheduled",
+          "at": "2026-12-06T03:00:00.000Z"
+        }
+      ],
+      "factsHashAtStyleEdit": "f441402c32e6ba46922193db71b2d8b20d383a6187f693164efd7eb7374f06e2"
     }
   }
 }
