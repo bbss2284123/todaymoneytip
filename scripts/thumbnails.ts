@@ -76,6 +76,9 @@ const cards: Record<string, Omit<ThumbInput, "title" | "keyword" | "category" | 
   "isa-contribution-limit": {
     caption: "못 넣은 돈은 남아요",
   },
+  "isa-maturity-date": {
+    caption: "만료일 전에 늘려요",
+  },
   "retirement-pension-return": {
     caption: "내 계좌부터 확인해요",
   },
