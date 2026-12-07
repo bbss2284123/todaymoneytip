@@ -120,6 +120,9 @@ const cards: Record<string, Omit<ThumbInput, "title" | "keyword" | "category" | 
   "basic-pension-couple-reduction": {
     caption: "부부 합계 최고 559,520원",
   },
+  "nps-childbirth-credit": {
+    caption: "상한 50개월은 빠졌어요",
+  },
 };
 
 const explainers: Record<string, { title: string; rows: { left: string; right: string }[] }> = {

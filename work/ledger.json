@@ -1180,6 +1180,38 @@
         }
       ],
       "factsHashAtStyleEdit": "f441402c32e6ba46922193db71b2d8b20d383a6187f693164efd7eb7374f06e2"
+    },
+    "nps-childbirth-credit": {
+      "stage": "scheduled",
+      "keyword": "출산크레딧 인정 개월",
+      "history": [
+        {
+          "stage": "facts",
+          "at": "2026-12-07T23:50:00.000Z",
+          "note": "국민연금법 제19조, 법률 제20903호·제8541호·제22096호 부칙, 시행령 제25조, 시행규칙 제12조·제22조, 국민연금공단 출산크레딧·연금개혁 안내·100문 100답, 보건복지부 2025-03-20 보도 확인"
+        },
+        {
+          "stage": "draft",
+          "at": "2026-12-07T23:50:00.000Z"
+        },
+        {
+          "stage": "content-edit",
+          "at": "2026-12-07T23:50:00.000Z"
+        },
+        {
+          "stage": "style-edit",
+          "at": "2026-12-07T23:50:00.000Z"
+        },
+        {
+          "stage": "check",
+          "at": "2026-12-07T23:50:00.000Z"
+        },
+        {
+          "stage": "scheduled",
+          "at": "2026-12-07T23:50:00.000Z"
+        }
+      ],
+      "factsHashAtStyleEdit": "87dfde6199fc767b3fde4e36aabf5fd7c24da3b761b57cfbdc0d9998e2c0dd4c"
     }
   }
 }

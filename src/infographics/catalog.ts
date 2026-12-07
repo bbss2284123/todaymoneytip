@@ -2491,6 +2491,59 @@ export const figures: Record<string, Figure[]> = {
       caption: "2026년 기초연금 누리집 기준이에요.",
     },
   ],
+  "nps-childbirth-credit": [
+    {
+      id: "nps-childbirth-credit-summary",
+      kind: "summary",
+      ratio: "1:1",
+      kicker: "출산크레딧",
+      lead: "12개월",
+      rows: [
+        { label: "첫째부터", value: "12개월", tone: "up" },
+        { label: "셋째부터", value: "18개월", tone: "base" },
+        { label: "상한", value: "없어요", tone: "base" },
+      ],
+      source: nps,
+      alt: "출산크레딧 인정 개월은 2026년부터 첫째도 12개월이고, 셋째부터는 18개월이며 상한은 없어요.",
+      caption: "2026년 1월 1일 이후 첫째를 얻은 분 기준이에요.",
+    },
+    {
+      id: "nps-childbirth-credit-months-table",
+      kind: "compare",
+      ratio: "4:5",
+      title: "인정 개월",
+      leftTitle: "2025년까지",
+      rightTitle: "2026년부터",
+      left: [
+        { text: "첫째는 없음", ok: false },
+        { text: "둘째 12개월", ok: true },
+        { text: "상한 50개월", ok: true },
+      ],
+      right: [
+        { text: "첫째 12개월", ok: true },
+        { text: "둘째 12개월", ok: true },
+        { text: "상한 없음", ok: true },
+      ],
+      source: nps,
+      alt: "출산크레딧 인정 개월 비교. 2025년까지는 첫째가 없고 둘째 12개월, 상한 50개월이에요. 2026년부터는 첫째도 12개월이고 상한은 없어요.",
+      caption: "셋째부터는 한 명에 18개월이에요.",
+    },
+    {
+      id: "nps-childbirth-credit-steps",
+      kind: "steps",
+      ratio: "4:5",
+      title: "반영 순서",
+      steps: [
+        { title: "노령연금 청구", detail: "미리 신청 없음" },
+        { title: "가족관계증명서", detail: "상세 증명서" },
+        { title: "합의서", detail: "청구 후 1개월" },
+        { title: "공단이 넣음", detail: "한쪽 또는 반반" },
+      ],
+      source: nps,
+      alt: "출산크레딧 인정 개월은 노령연금 청구 때 반영돼요. 가족관계증명서를 내고, 합의서는 1개월 안이에요.",
+      caption: "합의서가 없으면 반반으로 나눠요.",
+    },
+  ],
 };
 
 export function figuresOf(postId: string): Figure[] {
