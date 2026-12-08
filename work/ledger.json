@@ -1212,6 +1212,38 @@
         }
       ],
       "factsHashAtStyleEdit": "87dfde6199fc767b3fde4e36aabf5fd7c24da3b761b57cfbdc0d9998e2c0dd4c"
+    },
+    "pension-savings-start": {
+      "stage": "scheduled",
+      "keyword": "연금저축 연금개시 신청",
+      "history": [
+        {
+          "stage": "facts",
+          "at": "2026-12-08T01:58:00.000Z",
+          "note": "국세청 연금소득 범위·연금수령 요건, 국세청 연금소득 원천징수세율, 소득세법 시행령 제40조의2, 지방세법 제103조의13 확인"
+        },
+        {
+          "stage": "draft",
+          "at": "2026-12-08T01:58:00.000Z"
+        },
+        {
+          "stage": "content-edit",
+          "at": "2026-12-08T01:58:00.000Z"
+        },
+        {
+          "stage": "style-edit",
+          "at": "2026-12-08T01:58:00.000Z"
+        },
+        {
+          "stage": "check",
+          "at": "2026-12-08T01:58:00.000Z"
+        },
+        {
+          "stage": "scheduled",
+          "at": "2026-12-08T01:58:00.000Z"
+        }
+      ],
+      "factsHashAtStyleEdit": "af16960a9f4bffa687421431adf4b61255c65061f7502f07dfe39439a825fca7"
     }
   }
 }

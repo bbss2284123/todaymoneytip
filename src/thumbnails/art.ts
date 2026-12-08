@@ -70,6 +70,7 @@ const BY_POST: Record<string, Motif> = {
   "pension-savings-surrender": "split",
   "basic-pension-couple-reduction": "split",
   "nps-childbirth-credit": "calendar",
+  "pension-savings-start": "clock",
 };
 
 const BY_CATEGORY: Record<string, Motif> = {

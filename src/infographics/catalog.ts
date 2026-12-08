@@ -2544,6 +2544,53 @@ export const figures: Record<string, Figure[]> = {
       caption: "합의서가 없으면 반반으로 나눠요.",
     },
   ],
+  "pension-savings-start": [
+    {
+      id: "pension-savings-start-summary",
+      kind: "summary",
+      ratio: "1:1",
+      kicker: "연금저축 연금개시",
+      lead: "두 조건 모두",
+      rows: [
+        { label: "나이", value: "55세 이후", tone: "base" },
+        { label: "가입 기간", value: "5년 지남", tone: "base" },
+        { label: "개시 뒤 납입", value: "안 돼요", tone: "down" },
+      ],
+      source: nts,
+      alt: "연금저축 연금개시 신청 조건은 55세 이후, 가입 5년 지남이에요. 개시 뒤에는 그 계좌에 더 넣을 수 없어요.",
+      caption: "두 조건이 모두 맞아야 연금으로 받아요.",
+    },
+    {
+      id: "pension-savings-start-steps",
+      kind: "steps",
+      ratio: "4:5",
+      title: "앱 신청 순서",
+      steps: [
+        { title: "앱 로그인", detail: "가입한 금융회사" },
+        { title: "연금저축 계좌", detail: "연금 개시 화면" },
+        { title: "날짜·주기·기간", detail: "언제 얼마씩" },
+        { title: "받을 통장", detail: "적고 신청 끝" },
+      ],
+      source: nts,
+      alt: "연금저축 연금개시 신청 순서. 앱 로그인, 연금저축 계좌 선택, 날짜와 주기와 기간 정하기, 받을 통장 적기예요.",
+      caption: "메뉴 이름은 회사마다 달라요.",
+    },
+    {
+      id: "pension-savings-start-tax",
+      kind: "summary",
+      ratio: "1:1",
+      kicker: "연금으로 받을 때 세금",
+      lead: "5.5% 이하",
+      rows: [
+        { label: "70세 미만", value: "5.5%", tone: "base" },
+        { label: "80세 미만", value: "4.4%", tone: "base" },
+        { label: "80세 이상", value: "3.3%", tone: "down" },
+      ],
+      source: nts,
+      alt: "연금저축 연금개시 신청 뒤 연금으로 받으면 세금은 70세 미만 5.5%, 80세 미만 4.4%, 80세 이상 3.3%예요.",
+      caption: "지방소득세까지 더한 숫자예요.",
+    },
+  ],
 };
 
 export function figuresOf(postId: string): Figure[] {
