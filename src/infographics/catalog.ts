@@ -2591,6 +2591,53 @@ export const figures: Record<string, Figure[]> = {
       caption: "지방소득세까지 더한 숫자예요.",
     },
   ],
+  "health-dependent-reregister": [
+    {
+      id: "health-dependent-reregister-summary",
+      kind: "summary",
+      ratio: "1:1",
+      kicker: "피부양자 재등록 기준",
+      lead: "처음과 같아요",
+      rows: [
+        { label: "소득", value: "2,000만 원 이하", tone: "base" },
+        { label: "재산 과표", value: "5억 4,000만 원 이하", tone: "base" },
+        { label: "부부", value: "둘 다 맞춰야", tone: "down" },
+      ],
+      source: nhis,
+      alt: "피부양자 탈락 후 재등록 기준은 소득 한 해 2,000만 원 이하, 재산세 과세표준 5억 4,000만 원 이하이고 부부는 둘 다 맞춰야 해요.",
+      caption: "재등록이라고 더 까다롭지 않아요.",
+    },
+    {
+      id: "health-dependent-reregister-timing",
+      kind: "summary",
+      ratio: "1:1",
+      kicker: "공단이 보는 소득",
+      lead: "11월에 바뀌어요",
+      rows: [
+        { label: "1월~10월", value: "전전년도", tone: "base" },
+        { label: "11월·12월", value: "전년도", tone: "base" },
+        { label: "재산", value: "11월 반영", tone: "down" },
+      ],
+      source: nhis,
+      alt: "피부양자 탈락 후 재등록 때 공단은 1월부터 10월까지 전전년도 소득을, 11월과 12월에는 전년도 소득을 봐요.",
+      caption: "연금은 1월~10월에도 전년도예요.",
+    },
+    {
+      id: "health-dependent-reregister-steps",
+      kind: "steps",
+      ratio: "4:5",
+      title: "재등록 순서",
+      steps: [
+        { title: "기준 확인", detail: "공단 1577-1000" },
+        { title: "신고서 제출", detail: "직장가입자가" },
+        { title: "필요 서류", detail: "폐업했다면 증명" },
+        { title: "처리 3일", detail: "수수료 없음" },
+      ],
+      source: nhis,
+      alt: "피부양자 탈락 후 재등록 순서. 기준 확인, 직장가입자가 신고서 제출, 필요 서류 내기, 3일 안에 처리예요.",
+      caption: "자녀나 배우자가 신고해요.",
+    },
+  ],
 };
 
 export function figuresOf(postId: string): Figure[] {

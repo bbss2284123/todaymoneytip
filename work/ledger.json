@@ -1244,6 +1244,38 @@
         }
       ],
       "factsHashAtStyleEdit": "af16960a9f4bffa687421431adf4b61255c65061f7502f07dfe39439a825fca7"
+    },
+    "health-dependent-reregister": {
+      "stage": "scheduled",
+      "keyword": "피부양자 탈락 후 재등록",
+      "history": [
+        {
+          "stage": "facts",
+          "at": "2026-12-08T22:58:00.000Z",
+          "note": "국민건강보험공단 피부양자 소득·재산요건과 소득자료 반영시기, 국민건강보험법 시행규칙 제2조, 정부24 피부양자 자격 취득 신고, 공단 소득 조정·정산 안내 확인"
+        },
+        {
+          "stage": "draft",
+          "at": "2026-12-08T22:58:00.000Z"
+        },
+        {
+          "stage": "content-edit",
+          "at": "2026-12-08T22:58:00.000Z"
+        },
+        {
+          "stage": "style-edit",
+          "at": "2026-12-08T22:58:00.000Z"
+        },
+        {
+          "stage": "check",
+          "at": "2026-12-08T22:58:00.000Z"
+        },
+        {
+          "stage": "scheduled",
+          "at": "2026-12-08T22:58:00.000Z"
+        }
+      ],
+      "factsHashAtStyleEdit": "839d52b91e023479a01d4c6d069824c9bfc8548f91112d9cb4cd85584011f6e8"
     }
   }
 }
