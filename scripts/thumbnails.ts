@@ -123,6 +123,9 @@ const cards: Record<string, Omit<ThumbInput, "title" | "keyword" | "category" | 
   "nps-childbirth-credit": {
     caption: "상한 50개월은 빠졌어요",
   },
+  "pension-savings-start": {
+    caption: "개시 뒤엔 더 못 넣어요",
+  },
 };
 
 const explainers: Record<string, { title: string; rows: { left: string; right: string }[] }> = {
