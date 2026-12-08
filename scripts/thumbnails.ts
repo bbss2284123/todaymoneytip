@@ -126,6 +126,9 @@ const cards: Record<string, Omit<ThumbInput, "title" | "keyword" | "category" | 
   "pension-savings-start": {
     caption: "개시 뒤엔 더 못 넣어요",
   },
+  "health-dependent-reregister": {
+    caption: "소득이 줄면 다시 올려요",
+  },
 };
 
 const explainers: Record<string, { title: string; rows: { left: string; right: string }[] }> = {
