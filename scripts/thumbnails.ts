@@ -129,6 +129,9 @@ const cards: Record<string, Omit<ThumbInput, "title" | "keyword" | "category" | 
   "health-dependent-reregister": {
     caption: "소득이 줄면 다시 올려요",
   },
+  "hidden-tax-refund": {
+    caption: "수수료 없이 직접 찾아요",
+  },
 };
 
 const explainers: Record<string, { title: string; rows: { left: string; right: string }[] }> = {
