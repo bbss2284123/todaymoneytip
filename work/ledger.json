@@ -1276,6 +1276,38 @@
         }
       ],
       "factsHashAtStyleEdit": "839d52b91e023479a01d4c6d069824c9bfc8548f91112d9cb4cd85584011f6e8"
+    },
+    "hidden-tax-refund": {
+      "stage": "scheduled",
+      "keyword": "숨은 환급금 조회",
+      "history": [
+        {
+          "stage": "facts",
+          "at": "2026-12-09T02:20:00.000Z",
+          "note": "국세기본법 제54조 국세환급금 소멸시효·제45조의2 경정청구, 소득세법 제70조 신고기한, 정책브리핑 홈택스 생활백서 국세환급금 조회, 공공데이터포털 국세청 ARS 간편조회 안내 확인"
+        },
+        {
+          "stage": "draft",
+          "at": "2026-12-09T02:20:00.000Z"
+        },
+        {
+          "stage": "content-edit",
+          "at": "2026-12-09T02:20:00.000Z"
+        },
+        {
+          "stage": "style-edit",
+          "at": "2026-12-09T02:20:00.000Z"
+        },
+        {
+          "stage": "check",
+          "at": "2026-12-09T02:20:00.000Z"
+        },
+        {
+          "stage": "scheduled",
+          "at": "2026-12-09T02:20:00.000Z"
+        }
+      ],
+      "factsHashAtStyleEdit": "3edb2fcd77a674d2ed974c07efee2fb8144e2b52dc3c881b35d10356ea2f5af4"
     }
   }
 }

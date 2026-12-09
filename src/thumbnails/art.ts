@@ -72,6 +72,7 @@ const BY_POST: Record<string, Motif> = {
   "nps-childbirth-credit": "calendar",
   "pension-savings-start": "clock",
   "health-dependent-reregister": "hospital",
+  "hidden-tax-refund": "coins",
 };
 
 const BY_CATEGORY: Record<string, Motif> = {

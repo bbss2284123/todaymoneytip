@@ -2638,6 +2638,72 @@ export const figures: Record<string, Figure[]> = {
       caption: "자녀나 배우자가 신고해요.",
     },
   ],
+  "hidden-tax-refund": [
+    {
+      id: "hidden-tax-refund-where",
+      kind: "summary",
+      ratio: "1:1",
+      kicker: "숨은 환급금 조회",
+      lead: "어디서 찾나요",
+      rows: [
+        { label: "안 찾아간 돈", value: "홈택스 조회", tone: "base" },
+        { label: "놓친 공제", value: "경정청구", tone: "base" },
+        { label: "지방세", value: "위택스", tone: "down" },
+      ],
+      source: nts,
+      alt: "숨은 환급금 조회는 안 찾아간 국세환급금은 홈택스에서, 놓친 공제는 경정청구로, 지방세는 위택스에서 따로 찾아요.",
+      caption: "국세와 지방세는 찾는 곳이 달라요.",
+    },
+    {
+      id: "hidden-tax-refund-steps",
+      kind: "steps",
+      ratio: "4:5",
+      title: "홈택스 조회 순서",
+      steps: [
+        { title: "홈택스 접속", detail: "손택스 앱도 돼요" },
+        { title: "환급금 찾기", detail: "본인 확인 후 조회" },
+        { title: "계좌 등록", detail: "본인 명의 계좌" },
+        { title: "진행 확인", detail: "세금신고내역" },
+      ],
+      source: nts,
+      alt: "숨은 환급금 조회 홈택스 순서. 접속, 국세환급금 찾기 조회, 환급계좌 등록, 세금신고내역에서 진행 확인이에요.",
+      caption: "전화는 ARS 1544-9944로도 돼요.",
+    },
+    {
+      id: "hidden-tax-refund-deadline",
+      kind: "summary",
+      ratio: "1:1",
+      kicker: "환급 기한",
+      lead: "둘 다 5년",
+      rows: [
+        { label: "안 찾아간 돈", value: "5년", tone: "base" },
+        { label: "경정청구", value: "신고기한 뒤 5년", tone: "base" },
+        { label: "세무서 답", value: "2개월 안", tone: "base" },
+      ],
+      source: nts,
+      alt: "숨은 환급금 조회 기한. 안 찾아간 국세환급금은 5년, 경정청구는 신고기한 뒤 5년이고 세무서는 2개월 안에 답해요.",
+      caption: "5년이 지나면 받을 권리가 사라져요.",
+    },
+    {
+      id: "hidden-tax-refund-compare",
+      kind: "compare",
+      ratio: "4:5",
+      title: "직접 할까, 앱에 맡길까",
+      leftTitle: "홈택스 직접",
+      rightTitle: "대행 앱",
+      left: [
+        { text: "수수료 없음", ok: true },
+        { text: "내가 직접 입력", ok: false },
+      ],
+      right: [
+        { text: "수수료 있음", ok: false },
+        { text: "앱이 대신 정리", ok: true },
+      ],
+      source: nts,
+      alt: "숨은 환급금 조회를 홈택스에서 직접 하면 수수료가 없고, 대행 앱은 편하지만 수수료가 있어요.",
+      caption: "돌려받는 세금은 같아요.",
+    },
+  ],
 };
 
 export function figuresOf(postId: string): Figure[] {
