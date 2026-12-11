@@ -9,6 +9,53 @@ const moel = "고용노동부 · 2026";
 const law = "근로자퇴직급여 보장법 · 2026";
 
 export const figures: Record<string, Figure[]> = {
+  "nps-reduction-while-working": [
+    {
+      id: "lead",
+      kind: "summary",
+      ratio: "1:1",
+      kicker: "국민연금 받으며 일하면 감액",
+      lead: "월급 500만 원은 감액 없음",
+      rows: [
+        { label: "월평균 소득금액", value: "393만 7,500원", tone: "base" },
+        { label: "2026년 기준", value: "519만 3,511원", tone: "base" },
+        { label: "감액", value: "없음", tone: "up" },
+      ],
+      source: nps,
+      alt: "국민연금 받으며 일하면 감액 기준은 월평균 소득금액 519만 3,511원이고, 월급 500만 원이면 소득금액이 393만 7,500원이라 감액이 없습니다.",
+      caption: "근로소득만 있고 12개월 일한 경우입니다.",
+    },
+    {
+      id: "bars",
+      kind: "bar",
+      ratio: "4:5",
+      title: "월급별 월평균 소득금액",
+      bars: [
+        { label: "월급 400만 원", value: "298만 7,500원", amount: 299, tone: "base" },
+        { label: "월급 500만 원", value: "393만 7,500원", amount: 394, tone: "base" },
+        { label: "월급 600만 원", value: "488만 7,500원", amount: 489, tone: "base" },
+        { label: "월급 700만 원", value: "583만 7,500원", amount: 584, tone: "down" },
+      ],
+      source: nps,
+      alt: "국민연금 받으며 일하면 감액 계산. 월급 700만 원일 때 월평균 소득금액이 583만 7,500원으로 기준을 넘습니다.",
+      caption: "기준 519만 3,511원을 넘는 쪽만 감액 구간입니다.",
+    },
+    {
+      id: "check-steps",
+      kind: "steps",
+      ratio: "4:5",
+      title: "내 숫자 확인 순서",
+      steps: [
+        { title: "총급여 적기", detail: "원천징수영수증에서 확인" },
+        { title: "소득금액 보기", detail: "근로소득공제를 뺀 금액" },
+        { title: "개월 수로 나누기", detail: "그해 일한 개월 수" },
+        { title: "기준과 비교", detail: "519만 3,511원 이상인지" },
+      ],
+      source: nps,
+      alt: "국민연금 받으며 일하면 감액 확인 순서. 총급여와 근로소득금액을 적고 근무 개월 수로 나눠 기준과 비교합니다.",
+      caption: "사업소득이 있으면 같이 더해서 봅니다.",
+    },
+  ],
   "pension-early-defer": [
     {
       id: "lead",
