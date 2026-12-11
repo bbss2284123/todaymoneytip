@@ -9,6 +9,52 @@ const moel = "고용노동부 · 2026";
 const law = "근로자퇴직급여 보장법 · 2026";
 
 export const figures: Record<string, Figure[]> = {
+  "monthly-rent-tax-credit-spouse": [
+    {
+      id: "lead",
+      kind: "summary",
+      ratio: "1:1",
+      kicker: "월세 세액공제",
+      lead: "부부 합산 1,000만 원",
+      rows: [
+        { label: "따로 사는 배우자", value: "추가로 가능", tone: "up" },
+        { label: "한도", value: "합산 1,000만 원", tone: "base" },
+        { label: "최대 공제", value: "170만 원", tone: "up" },
+      ],
+      source: nts,
+      alt: "월세 세액공제는 따로 사는 배우자도 추가로 받을 수 있고, 한도는 부부 합산 연 1,000만 원, 최대 공제는 170만 원입니다.",
+      caption: "2026년에 낸 월세부터입니다.",
+    },
+    {
+      id: "bars",
+      kind: "bar",
+      ratio: "4:5",
+      title: "월 50만 원씩 낸 부부",
+      bars: [
+        { label: "세대주 공제", value: "102만 원", amount: 102, tone: "base" },
+        { label: "배우자 공제", value: "60만 원", amount: 60, tone: "up" },
+        { label: "둘 다 17%면", value: "170만 원", amount: 170, tone: "up" },
+      ],
+      source: nts,
+      alt: "월세 세액공제 예시. 월 50만 원씩 낸 부부는 세대주 102만 원, 배우자 60만 원, 둘 다 17%이면 합계 170만 원입니다.",
+      caption: "합산 한도 1,000만 원을 넘는 월세는 빠집니다.",
+    },
+    {
+      id: "check-steps",
+      kind: "steps",
+      ratio: "4:5",
+      title: "받기 전 확인 순서",
+      steps: [
+        { title: "주소 맞추기", detail: "등본과 계약서 주소가 같은지" },
+        { title: "집 확인", detail: "12월 31일 기준 집이 없는지" },
+        { title: "월세 더하기", detail: "부부 합산 1,000만 원까지" },
+        { title: "서류 내기", detail: "등본·계약서·이체 내역" },
+      ],
+      source: nts,
+      alt: "월세 세액공제 확인 순서. 주소, 무주택, 부부 합산 1,000만 원, 서류 순서로 봅니다.",
+      caption: "집주인 동의는 조건이 아닙니다.",
+    },
+  ],
   "nps-reduction-while-working": [
     {
       id: "lead",
