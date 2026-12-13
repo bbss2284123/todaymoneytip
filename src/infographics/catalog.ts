@@ -7,8 +7,85 @@ const nts = "국세청 · 2026";
 const hf = "한국주택금융공사 · 2026";
 const moel = "고용노동부 · 2026";
 const law = "근로자퇴직급여 보장법 · 2026";
+const gohyang = "고향사랑e음 · 2026";
 
 export const figures: Record<string, Figure[]> = {
+  "hometown-donation-tax-credit-2026": [
+    {
+      id: "lead",
+      kind: "summary",
+      ratio: "1:1",
+      kicker: "고향사랑기부금 20만 원",
+      lead: "공제 14만 4천 원",
+      rows: [
+        { label: "첫 10만 원", value: "100% 공제", tone: "up" },
+        { label: "다음 10만 원", value: "44% 공제", tone: "base" },
+        { label: "답례품", value: "6만 원어치", tone: "up" },
+      ],
+      source: gohyang,
+      alt: "고향사랑기부금 20만 원 기부 시 첫 10만 원은 100%, 다음 10만 원은 44% 공제되어 세액공제는 14만 4천 원이고 답례품은 6만 원어치입니다.",
+      caption: "2026년 기부금부터 44% 구간이 생겼습니다.",
+    },
+    {
+      id: "bars",
+      kind: "bar",
+      ratio: "4:5",
+      title: "금액별 혜택 합계",
+      bars: [
+        { label: "10만 원 기부", value: "13만 원", amount: 13, tone: "up" },
+        { label: "20만 원 기부", value: "20만 4천 원", amount: 20, tone: "up" },
+        { label: "30만 원 기부", value: "25만 500원", amount: 25, tone: "base" },
+        { label: "100만 원 기부", value: "57만 6천 원", amount: 58, tone: "base" },
+      ],
+      source: gohyang,
+      alt: "고향사랑기부금 금액별 혜택 합계. 10만 원 기부는 13만 원, 20만 원은 20만 4천 원, 30만 원은 25만 500원, 100만 원은 57만 6천 원 상당입니다.",
+      caption: "세액공제와 답례품 포인트를 더한 값입니다.",
+    },
+    {
+      id: "points",
+      kind: "summary",
+      ratio: "1:1",
+      kicker: "답례품 포인트",
+      lead: "기부금의 30%",
+      rows: [
+        { label: "10만 원 기부", value: "3만 포인트", tone: "base" },
+        { label: "20만 원 기부", value: "6만 포인트", tone: "up" },
+        { label: "유효기간", value: "5년, 누적 가능", tone: "base" },
+      ],
+      source: gohyang,
+      alt: "고향사랑기부금 답례품은 기부금액의 30% 한도 포인트로, 10만 원이면 3만 포인트, 20만 원이면 6만 포인트이고 유효기간은 5년입니다.",
+      caption: "기부한 지역의 답례품만 살 수 있습니다.",
+    },
+    {
+      id: "rates",
+      kind: "bar",
+      ratio: "4:5",
+      title: "구간별 공제율",
+      bars: [
+        { label: "10만 원까지", value: "100%", amount: 100, tone: "up" },
+        { label: "10만~20만 원", value: "44%", amount: 44, tone: "base" },
+        { label: "20만 원 초과", value: "16.5%", amount: 17, tone: "down" },
+      ],
+      source: gohyang,
+      alt: "고향사랑기부금 구간별 공제율. 10만 원까지 100%, 10만 원 초과 20만 원 이하 44%, 20만 원 초과분 16.5%입니다.",
+      caption: "특별재난지역은 20만 원 초과분이 33%입니다.",
+    },
+    {
+      id: "check-steps",
+      kind: "steps",
+      ratio: "4:5",
+      title: "기부 전 확인 순서",
+      steps: [
+        { title: "지역 확인", detail: "주소지가 아닌 지자체인지" },
+        { title: "금액 정하기", detail: "10만 원과 20만 원 비교" },
+        { title: "12월 31일 전", detail: "올해 귀속 마감 확인" },
+        { title: "간소화 확인", detail: "연말정산에서 공제 내역" },
+      ],
+      source: gohyang,
+      alt: "고향사랑기부금 확인 순서. 주소지가 아닌 지역인지, 금액, 12월 31일 마감, 연말정산 간소화 순서로 봅니다.",
+      caption: "세액공제는 본인만, 이월공제는 없습니다.",
+    },
+  ],
   "monthly-rent-tax-credit-spouse": [
     {
       id: "lead",
