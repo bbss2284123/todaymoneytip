@@ -10,6 +10,81 @@ const law = "근로자퇴직급여 보장법 · 2026";
 const gohyang = "고향사랑e음 · 2026";
 
 export const figures: Record<string, Figure[]> = {
+  "health-insurance-rate-2027": [
+    {
+      id: "lead",
+      kind: "summary",
+      ratio: "1:1",
+      kicker: "2027년 건강보험료",
+      lead: "월 820원 더 내요",
+      rows: [
+        { label: "건강보험료율", value: "7.19% 동결", tone: "base" },
+        { label: "장기요양", value: "13.90%로 인상", tone: "down" },
+        { label: "300만 원 기준", value: "월 820원 증가", tone: "down" },
+      ],
+      source: nhis,
+      alt: "2027년 건강보험료율은 7.19%로 동결되고 장기요양은 건강보험료의 13.90%로 올라, 보수월액 300만 원 직장가입자 본인은 월 820원 더 냅니다.",
+      caption: "보수월액 300만 원, 직장가입자 본인 몫입니다.",
+    },
+    {
+      id: "bars",
+      kind: "bar",
+      ratio: "4:5",
+      title: "월급별 월 증가액",
+      bars: [
+        { label: "200만 원", value: "550원", amount: 550, tone: "base" },
+        { label: "300만 원", value: "820원", amount: 820, tone: "down" },
+        { label: "400만 원", value: "1,090원", amount: 1090, tone: "down" },
+        { label: "500만 원", value: "1,370원", amount: 1370, tone: "down" },
+      ],
+      source: nhis,
+      alt: "2027년 건강보험료 동결에도 장기요양 인상으로 보수월액 200만 원은 월 550원, 300만 원은 820원, 400만 원은 1,090원, 500만 원은 1,370원 더 냅니다.",
+      caption: "직장가입자 본인 몫, 10원 미만은 버렸습니다.",
+    },
+    {
+      id: "rates",
+      kind: "summary",
+      ratio: "1:1",
+      kicker: "요율은 이렇게 갈립니다",
+      lead: "동결과 인상",
+      rows: [
+        { label: "건강보험료율", value: "7.19% 그대로", tone: "base" },
+        { label: "장기요양 소득 대비", value: "0.9994%", tone: "down" },
+        { label: "장기요양 인상률", value: "5.78%", tone: "down" },
+      ],
+      source: mohw,
+      alt: "2027년 건강보험료율은 7.19%로 동결되고, 장기요양보험료율은 소득 대비 0.9994%로 5.78% 오릅니다.",
+      caption: "두 요율을 정하는 회의가 다릅니다.",
+    },
+    {
+      id: "regional",
+      kind: "bar",
+      ratio: "4:5",
+      title: "지역가입자 장기요양",
+      bars: [
+        { label: "2026년", value: "1만 3,140원", amount: 13140, tone: "base" },
+        { label: "2027년", value: "1만 3,900원", amount: 13900, tone: "down" },
+      ],
+      source: nhis,
+      alt: "지역가입자 건강보험료가 10만 원이면 장기요양은 2026년 1만 3,140원에서 2027년 1만 3,900원으로 월 760원 오릅니다. 건강보험료율 7.19%와 재산 점수당 211.5원은 동결입니다.",
+      caption: "건강보험료 10만 원 기준, 월 760원 증가입니다.",
+    },
+    {
+      id: "check-steps",
+      kind: "steps",
+      ratio: "4:5",
+      title: "급여명세서 확인 순서",
+      steps: [
+        { title: "건강보험료 칸", detail: "작년과 같은지 먼저" },
+        { title: "장기요양 칸", detail: "건강보험료의 13.90%인지" },
+        { title: "보수월액", detail: "바뀐 달은 나눠서 보기" },
+        { title: "300만 원이면", detail: "월 820원 증가가 기준" },
+      ],
+      source: nhis,
+      alt: "2027년 건강보험료 확인 순서. 건강보험료 칸, 장기요양 13.90% 칸, 보수월액 변화 순서로 보고, 300만 원이면 월 820원 증가가 기준입니다.",
+      caption: "건강보험료는 같고 장기요양만 늘어야 합니다.",
+    },
+  ],
   "hometown-donation-tax-credit-2026": [
     {
       id: "lead",
