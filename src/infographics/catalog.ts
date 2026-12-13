@@ -35,7 +35,7 @@ export const figures: Record<string, Figure[]> = {
         { label: "10만 원 기부", value: "13만 원", amount: 13, tone: "up" },
         { label: "20만 원 기부", value: "20만 4천 원", amount: 20, tone: "up" },
         { label: "30만 원 기부", value: "25만 500원", amount: 25, tone: "base" },
-        { label: "100만 원 기부", value: "57만 6천 원", amount: 58, tone: "base" },
+        { label: "100만 원 기부", value: "57만 6천 원", amount: 57.6, tone: "base" },
       ],
       source: gohyang,
       alt: "고향사랑기부금 금액별 혜택 합계. 10만 원 기부는 13만 원, 20만 원은 20만 4천 원, 30만 원은 25만 500원, 100만 원은 57만 6천 원 상당입니다.",
@@ -64,7 +64,7 @@ export const figures: Record<string, Figure[]> = {
       bars: [
         { label: "10만 원까지", value: "100%", amount: 100, tone: "up" },
         { label: "10만~20만 원", value: "44%", amount: 44, tone: "base" },
-        { label: "20만 원 초과", value: "16.5%", amount: 17, tone: "down" },
+        { label: "20만 원 초과", value: "16.5%", amount: 16.5, tone: "down" },
       ],
       source: gohyang,
       alt: "고향사랑기부금 구간별 공제율. 10만 원까지 100%, 10만 원 초과 20만 원 이하 44%, 20만 원 초과분 16.5%입니다.",
