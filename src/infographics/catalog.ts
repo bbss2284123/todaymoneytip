@@ -10,6 +10,81 @@ const law = "근로자퇴직급여 보장법 · 2026";
 const gohyang = "고향사랑e음 · 2026";
 
 export const figures: Record<string, Figure[]> = {
+  "four-insurance-rate-2027": [
+    {
+      id: "lead",
+      kind: "summary",
+      ratio: "1:1",
+      kicker: "2027년 4대보험 요율",
+      lead: "월 8,320원 더 내요",
+      rows: [
+        { label: "국민연금 본인 몫", value: "5%로 인상", tone: "down" },
+        { label: "건강보험료율", value: "7.19% 동결", tone: "base" },
+        { label: "300만 원 기준", value: "월 8,320원 증가", tone: "down" },
+      ],
+      source: nps,
+      alt: "2027년 4대보험 요율은 국민연금 본인 몫이 5%로 오르고 건강보험료율은 7.19%로 동결돼, 기준 금액 300만 원 직장인은 월 8,320원 더 냅니다.",
+      caption: "기준 금액 300만 원, 직장가입자 본인 몫입니다.",
+    },
+    {
+      id: "bars",
+      kind: "bar",
+      ratio: "4:5",
+      title: "기준 금액별 월 증가액",
+      bars: [
+        { label: "200만 원", value: "5,550원", amount: 5550, tone: "base" },
+        { label: "300만 원", value: "8,320원", amount: 8320, tone: "down" },
+        { label: "400만 원", value: "1만 1,090원", amount: 11090, tone: "down" },
+        { label: "500만 원", value: "1만 3,870원", amount: 13870, tone: "down" },
+      ],
+      source: nps,
+      alt: "2027년 4대보험 월 증가액은 기준 금액 200만 원이면 5,550원, 300만 원이면 8,320원, 400만 원이면 1만 1,090원, 500만 원이면 1만 3,870원입니다.",
+      caption: "직장가입자 본인 몫, 고용보험은 현행 요율입니다.",
+    },
+    {
+      id: "rates",
+      kind: "summary",
+      ratio: "1:1",
+      kicker: "요율은 이렇게 갈립니다",
+      lead: "인상과 동결",
+      rows: [
+        { label: "국민연금 전체", value: "10%로 인상", tone: "down" },
+        { label: "건강보험료율", value: "7.19% 그대로", tone: "base" },
+        { label: "장기요양", value: "13.90%로 인상", tone: "down" },
+      ],
+      source: nhis,
+      alt: "2027년 국민연금 전체 보험료율은 10%로 오르고, 건강보험료율은 7.19%로 동결되며, 장기요양은 건강보험료의 13.90%로 오릅니다.",
+      caption: "오르는 칸과 그대로인 칸을 나눠 보세요.",
+    },
+    {
+      id: "employment",
+      kind: "bar",
+      ratio: "4:5",
+      title: "고용보험 인상안 확정 시",
+      bars: [
+        { label: "현행 0.9%", value: "월 8,320원 증가", amount: 8320, tone: "base" },
+        { label: "확정 시 1%", value: "월 1만 1,320원 증가", amount: 11320, tone: "down" },
+      ],
+      source: moel,
+      alt: "기준 금액 300만 원에서 고용보험 본인 몫이 현행 0.9%이면 월 증가액은 8,320원이고, 1%로 확정되면 3,000원이 더 늘어 1만 1,320원이 됩니다.",
+      caption: "기준 금액 300만 원, 확정 전 인상안은 합계에서 뺐습니다.",
+    },
+    {
+      id: "check-steps",
+      kind: "steps",
+      ratio: "4:5",
+      title: "급여명세서 확인 순서",
+      steps: [
+        { title: "국민연금 칸", detail: "본인 몫 5%인지 먼저" },
+        { title: "건강보험료 칸", detail: "작년과 같은지 보기" },
+        { title: "장기요양 칸", detail: "건강보험료의 13.90%인지" },
+        { title: "고용보험 칸", detail: "0.9%인지 1%인지" },
+      ],
+      source: nps,
+      alt: "2027년 4대보험 확인 순서. 국민연금 본인 몫 5%, 건강보험료 동결, 장기요양 13.90%, 고용보험 0.9%인지 1%인지 순서로 봅니다.",
+      caption: "기준 금액이 바뀐 달은 나눠서 보세요.",
+    },
+  ],
   "health-insurance-rate-2027": [
     {
       id: "lead",
