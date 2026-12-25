@@ -105,7 +105,7 @@ function iconBadge(src: string, wash: string): unknown {
 }
 
 function footer(source: string): unknown {
-  return el({ marginTop: 18, fontSize: MIN, fontWeight: 700, color: MUTED }, `출처: ${source}`);
+  return el({ marginTop: 18, fontSize: MIN, fontWeight: 700, color: MUTED, lineHeight: 1.25, wordBreak: "keep-all" }, `출처: ${source}`);
 }
 
 function frame(width: number, height: number, children: unknown): unknown {
@@ -129,7 +129,7 @@ function summary(fig: SummaryFigure, accent: string, wash: string, icon: string,
       iconBadge(icon, wash),
       el({ flexDirection: "column", marginLeft: 18, flex: 1 }, [
         el({ fontSize: LABEL, fontWeight: 800, color: accent }, fig.kicker),
-        el({ fontSize: NUM, fontWeight: 800, letterSpacing: -1.5, lineHeight: 1.15, marginTop: 4 }, fig.lead),
+        el({ fontSize: [...fig.lead].length > 12 ? 60 : NUM, fontWeight: 800, letterSpacing: -1.5, lineHeight: 1.18, marginTop: 4, wordBreak: "keep-all" }, fig.lead),
       ]),
     ]),
     el({ flexGrow: 1, flexDirection: "column", justifyContent: "space-around" }, fig.rows.map((row) =>
@@ -137,14 +137,13 @@ function summary(fig: SummaryFigure, accent: string, wash: string, icon: string,
         {
           background: "#ffffff",
           borderRadius: 28,
-          padding: "18px 22px",
-          alignItems: "center",
-          justifyContent: "space-between",
+          padding: "16px 24px",
+          flexDirection: "column",
           border: `3px solid ${toneColor(row.tone)}`,
         },
         [
-          el({ fontSize: LABEL, fontWeight: 800, color: MUTED }, row.label),
-          el({ fontSize: 56, fontWeight: 800, color: toneColor(row.tone), marginLeft: 12 }, row.value),
+          el({ fontSize: LABEL, fontWeight: 800, color: MUTED, wordBreak: "keep-all" }, row.label),
+          el({ fontSize: [...row.value].length > 10 ? 54 : 64, fontWeight: 800, color: toneColor(row.tone), marginTop: 2, wordBreak: "keep-all" }, row.value),
         ],
       ),
     )),
@@ -237,7 +236,7 @@ function steps(fig: StepsFigure, accent: string, wash: string, width: number, he
         ]),
         el({ flex: 1, background: "#ffffff", borderRadius: 24, padding: compact ? "8px 16px" : "14px 18px", flexDirection: "column" }, [
           el({ fontSize: compact ? 36 : 44, fontWeight: 800 }, step.title),
-          el({ fontSize: compact ? 32 : MIN, fontWeight: 700, color: MUTED, marginTop: compact ? 2 : 4 }, step.detail),
+          el({ fontSize: compact ? 34 : MIN, fontWeight: 700, color: MUTED, marginTop: compact ? 2 : 4 }, step.detail),
         ]),
       ]),
     )),

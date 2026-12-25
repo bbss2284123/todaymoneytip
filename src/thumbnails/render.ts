@@ -154,7 +154,7 @@ export function titleSize(lines: string[], textWidth: number): number {
   const longest = Math.max(...lines.map((line) => [...line].length), 1);
   const tracking = 0.045;
   const factor = longest - tracking * Math.max(longest - 1, 0);
-  return Math.max(48, Math.min(86, Math.floor(textWidth / factor)));
+  return Math.max(54, Math.min(98, Math.floor(textWidth / factor)));
 }
 
 function figureSize(text: string): number {
@@ -180,7 +180,7 @@ export async function renderThumb(input: ThumbInput): Promise<Buffer> {
 function layout(input: ThumbInput, theme: ThumbTheme, icon: string, art: string, lines: string[]): unknown {
   const padL = 52;
   const padR = 28;
-  const artSize = Math.round(Math.min(input.height * 0.7, 460));
+  const artSize = Math.round(Math.min(input.height * 0.54, 360));
   const textWidth = input.width - padL - padR - artSize - 8;
   const size = titleSize(lines, textWidth);
   const subtitle = subtitleFor(input, lines);
@@ -231,7 +231,7 @@ function layout(input: ThumbInput, theme: ThumbTheme, icon: string, art: string,
               el({ width: 72, height: 6, borderRadius: 3, background: "#ffffff", marginTop: 20, marginBottom: subtitle ? 16 : 18 }, " "),
               subtitle
                 ? el(
-                    { fontSize: subtitle.length > 16 ? 32 : 36, fontWeight: 700, color: "#e7eef6", marginBottom: 18, whiteSpace: "nowrap" },
+                    { fontSize: subtitle.length > 16 ? 36 : 42, fontWeight: 700, color: "#e7eef6", marginBottom: 18, whiteSpace: "nowrap" },
                     subtitle,
                   )
                 : el({}, " "),
