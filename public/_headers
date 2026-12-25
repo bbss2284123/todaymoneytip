@@ -6,3 +6,18 @@
 
 https://todaymoneytip.pages.dev/*
   X-Robots-Tag: noindex
+
+/brand/*
+  Cache-Control: public, max-age=604800
+
+/figures/*
+  Cache-Control: public, max-age=604800
+
+/explain/*
+  Cache-Control: public, max-age=604800
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
