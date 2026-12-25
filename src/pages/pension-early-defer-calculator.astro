@@ -1,0 +1,275 @@
+---
+import Base from "../layouts/Base.astro";
+import { absoluteUrl } from "../../site.config";
+
+const title = "국민연금 조기수령 손익분기 계산기 — 연기수령 누적액 비교";
+const description =
+  "국민연금 조기수령 손익분기 계산기입니다. 정상 수령 나이와 예상 월 수령액을 넣으면 조기·정상·연기 수령의 월액과 누적 수령액, 손익분기 나이를 한 표로 비교합니다.";
+const path = "/pension-early-defer-calculator/";
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "국민연금 조기수령 손익분기 계산기",
+    url: absoluteUrl(path),
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "Web",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "KRW" },
+    description,
+  },
+];
+---
+
+<Base title={title} description={description} path={path} jsonLd={jsonLd}>
+  <main id="content" class="article">
+    <h1>국민연금 조기수령 손익분기 계산기</h1>
+    <p>
+      국민연금 조기수령은 1년 앞당길 때마다 월액이 <strong>6%씩 줄고</strong>, 연기수령은 1년 미룰 때마다
+      <strong>7.2%씩 늘어납니다.</strong> 아래 칸에 정상 수령 나이와 예상 월 수령액만 넣으면 조기·정상·연기
+      수령의 월액, 누적 수령액, 손익분기 나이를 바로 비교할 수 있어요.
+    </p>
+    <p class="calc-note">기준일 2026년 12월 25일 · 국민연금공단 노령연금 안내 기준 · 입력값은 이 기기 안에서만 계산됩니다.</p>
+
+    <section class="calc pension-calc" aria-label="국민연금 조기수령 연기수령 계산기">
+      <label class="calc-field">
+        정상 수령 나이 (출생연도)
+        <select id="normalAge">
+          <option value="61">61세 (1953~1956년생)</option>
+          <option value="62">62세 (1957~1960년생)</option>
+          <option value="63">63세 (1961~1964년생)</option>
+          <option value="64">64세 (1965~1968년생)</option>
+          <option value="65" selected>65세 (1969년생 이후)</option>
+        </select>
+      </label>
+
+      <label class="calc-field">
+        정상 나이에 받을 예상 월 수령액 (원)
+        <input id="baseMonthly" type="number" inputmode="numeric" min="0" step="10000" value="1000000" />
+        <span class="calc-help">부양가족연금액을 뺀 금액을 넣어 주세요. 시작 숫자는 예시입니다.</span>
+      </label>
+
+      <div class="calc-grid">
+        <label class="calc-field">
+          조기수령은 몇 년 일찍?
+          <select id="earlyYears">
+            <option value="1">1년 일찍</option>
+            <option value="2">2년 일찍</option>
+            <option value="3" selected>3년 일찍</option>
+            <option value="4">4년 일찍</option>
+            <option value="5">5년 일찍</option>
+          </select>
+        </label>
+        <label class="calc-field">
+          연기수령은 몇 년 늦게?
+          <select id="deferYears">
+            <option value="1">1년 늦게</option>
+            <option value="2">2년 늦게</option>
+            <option value="3" selected>3년 늦게</option>
+            <option value="4">4년 늦게</option>
+            <option value="5">5년 늦게</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="calc-field">
+        누적 수령액은 몇 세까지 비교할까요?
+        <input id="compareAge" type="number" inputmode="numeric" min="66" max="110" step="1" value="85" />
+      </label>
+
+      <div class="calc-summary" aria-live="polite">
+        <p id="earlyResult" class="calc-result"></p>
+        <p id="deferResult" class="calc-result"></p>
+      </div>
+    </section>
+
+    <h2>조기·정상·연기 수령 월액과 누적액 비교표</h2>
+    <p id="tableCaption">정상 65세, 월 100만 원, 85세까지 받은 누적액 예시입니다. 위 칸을 바꾸면 표가 함께 바뀝니다.</p>
+    <div class="table-scroll">
+      <table class="pension-table">
+        <thead>
+          <tr>
+            <th>받는 방식</th>
+            <th>시작 나이</th>
+            <th>지급률</th>
+            <th>월 수령액</th>
+            <th id="cumHead">85세까지 누적액</th>
+          </tr>
+        </thead>
+        <tbody id="resultRows"></tbody>
+      </table>
+    </div>
+
+    <h2>계산식은 이렇게 됩니다</h2>
+    <ul>
+      <li>조기수령 월액 = 정상 월액 × (1 − 0.06 × 앞당긴 연수). 최대 5년이면 30%가 줄어 지급률 70%입니다.</li>
+      <li>연기수령 월액 = 정상 월액 × (1 + 0.072 × 미룬 연수). 최대 5년이면 36%가 늘어 지급률 136%입니다.</li>
+      <li>누적 수령액 = 월 수령액 × 12 × (비교 나이 − 시작 나이). 생일과 청구한 달의 차이는 빼고 연 단위로 셉니다.</li>
+      <li>손익분기 나이는 두 방식의 누적액이 같아지는 나이입니다. 조기수령은 그 나이부터 정상 수령의 누적이 앞서고, 연기수령은 그 나이부터 연기한 쪽의 누적이 앞섭니다.</li>
+    </ul>
+    <p>
+      예를 들어 정상 65세에 월 100만 원을 받을 분이 3년 일찍 받으면 월 82만 원이고, 손익분기는 약
+      78세 8개월입니다. 3년 미루면 월 121만 6,000원이고, 손익분기는 약 81세 11개월입니다.
+    </p>
+
+    <h2>계산 결과를 볼 때 주의할 점</h2>
+    <ul>
+      <li>조기노령연금은 가입기간 10년 이상이고, 소득이 있는 업무에 종사하지 않을 때 신청할 수 있습니다. 일하면서 받으면 지급이 정지될 수 있어요.</li>
+      <li>감액과 가산은 부양가족연금액을 뺀 금액에 적용됩니다. 이 계산기는 부양가족연금액을 빼고 계산합니다.</li>
+      <li>연기수령은 전부 연기하는 경우만 계산합니다. 일부만 연기하는 부분연기는 결과가 다릅니다.</li>
+      <li>물가 상승에 따른 연금액 조정, 세금, 건강보험료, 기초연금에 미치는 영향은 넣지 않았습니다.</li>
+      <li>실제 예상액은 가입기간과 소득 기록에 따라 달라집니다. 신청 전에는 국민연금공단에서 본인 예상액을 꼭 확인하세요.</li>
+    </ul>
+
+    <h2>자주 묻는 질문</h2>
+    <h3>조기수령 감액률은 평생 적용되나요?</h3>
+    <p>네. 일찍 받기 시작한 비율이 평생 이어집니다. 5년 일찍 받으면 정상 월액의 70%를 계속 받습니다.</p>
+    <h3>연기수령은 최대 몇 년까지 미룰 수 있나요?</h3>
+    <p>정상 수령 나이부터 최대 5년까지 미룰 수 있습니다. 1년에 7.2%, 한 달에 0.6%씩 늘어납니다.</p>
+    <h3>손익분기 나이만 보고 정하면 되나요?</h3>
+    <p>아니요. 지금 소득이 있는지, 건강 상태, 다른 연금과 세금까지 함께 봐야 합니다. 이 계산기는 금액 비교를 돕는 간이 계산입니다.</p>
+
+    <section class="sources">
+      <h2>출처와 기준일</h2>
+      <ul>
+        <li>
+          국민연금공단 「노령연금의 종류」 — 출생연도별 지급개시연령, 조기노령연금 지급률(70%~94%),
+          연기연금 연 7.2%(월 0.6%) 가산, 최대 5년 연기.
+          <a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0056M0.do" rel="noopener">공단 안내 보기</a>
+        </li>
+        <li>기준일: 2026년 12월 25일. 제도가 바뀌면 계산 결과도 달라질 수 있습니다.</li>
+        <li>이 페이지는 간이 계산 도구이며 금융 조언이 아닙니다. 신청 전 국민연금공단 확인이 필수입니다.</li>
+      </ul>
+    </section>
+  </main>
+
+  <style>
+    .calc-note { font-size: 18px; color: #3d3a36; }
+    .pension-calc select,
+    .pension-calc input {
+      width: 100%;
+      min-height: 64px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0 14px;
+      font-size: 23px;
+      font-weight: 700;
+      background: #fff;
+      color: var(--text);
+    }
+    .calc-help { font-size: 17px; font-weight: 400; color: #3d3a36; }
+    .calc-grid { display: grid; gap: 12px; }
+    @media (min-width: 640px) { .calc-grid { grid-template-columns: 1fr 1fr; } }
+    .calc-summary { margin-top: 18px; display: grid; gap: 10px; }
+    .calc-summary .calc-result {
+      margin: 0;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 22px;
+    }
+    .pension-table td, .pension-table th { font-variant-numeric: tabular-nums; }
+    .pension-table tr.is-normal td { background: var(--accent-soft); font-weight: 800; }
+    .pension-table tr.is-picked td { background: #fff7d6; font-weight: 800; }
+  </style>
+
+  <script is:inline>
+    (function () {
+      // 국민연금공단 안내 기준: 조기 1년 6% 감액, 연기 1년 7.2% 가산, 각각 최대 5년.
+      var EARLY_RATE_PER_YEAR = 0.06;
+      var DEFER_RATE_PER_YEAR = 0.072;
+
+      var normalAgeEl = document.getElementById("normalAge");
+      var baseEl = document.getElementById("baseMonthly");
+      var earlyYearsEl = document.getElementById("earlyYears");
+      var deferYearsEl = document.getElementById("deferYears");
+      var compareAgeEl = document.getElementById("compareAge");
+      var rowsEl = document.getElementById("resultRows");
+      var earlyResultEl = document.getElementById("earlyResult");
+      var deferResultEl = document.getElementById("deferResult");
+      var captionEl = document.getElementById("tableCaption");
+      var cumHeadEl = document.getElementById("cumHead");
+
+      function won(n) {
+        return Math.round(n).toLocaleString("ko-KR") + "원";
+      }
+      function bigWon(n) {
+        var man = Math.round(n / 10000);
+        if (man >= 10000) {
+          var eok = Math.floor(man / 10000);
+          var rest = man % 10000;
+          return eok + "억 " + (rest ? rest.toLocaleString("ko-KR") + "만 원" : "원");
+        }
+        return man.toLocaleString("ko-KR") + "만 원";
+      }
+      function ageText(years) {
+        var whole = Math.floor(years);
+        var months = Math.round((years - whole) * 12);
+        if (months === 12) { whole += 1; months = 0; }
+        return months ? whole + "세 " + months + "개월" : whole + "세";
+      }
+      // offset: 음수=조기, 0=정상, 양수=연기 (연 단위)
+      function monthlyAt(base, offset) {
+        if (offset < 0) return base * (1 - EARLY_RATE_PER_YEAR * Math.abs(offset));
+        if (offset > 0) return base * (1 + DEFER_RATE_PER_YEAR * offset);
+        return base;
+      }
+      function cumulative(monthly, startAge, compareAge) {
+        return monthly * 12 * Math.max(0, compareAge - startAge);
+      }
+      // 두 방식의 누적액이 같아지는 나이: m1*(t-s1) = m2*(t-s2)
+      function breakEvenAge(m1, s1, m2, s2) {
+        return (m2 * s2 - m1 * s1) / (m2 - m1);
+      }
+
+      function render() {
+        var normalAge = Number(normalAgeEl.value);
+        var base = Math.max(0, Number(baseEl.value) || 0);
+        var earlyYears = Number(earlyYearsEl.value);
+        var deferYears = Number(deferYearsEl.value);
+        var compareAge = Math.min(110, Math.max(normalAge + 6, Number(compareAgeEl.value) || 85));
+
+        var earlyMonthly = monthlyAt(base, -earlyYears);
+        var deferMonthly = monthlyAt(base, deferYears);
+        var earlyBreak = breakEvenAge(earlyMonthly, normalAge - earlyYears, base, normalAge);
+        var deferBreak = breakEvenAge(base, normalAge, deferMonthly, normalAge + deferYears);
+
+        earlyResultEl.textContent =
+          earlyYears + "년 일찍 받으면 " + (normalAge - earlyYears) + "세부터 월 " + won(earlyMonthly) +
+          "입니다. 정상 수령과 누적액이 같아지는 손익분기는 약 " + ageText(earlyBreak) + "입니다.";
+        deferResultEl.textContent =
+          deferYears + "년 미루면 " + (normalAge + deferYears) + "세부터 월 " + won(deferMonthly) +
+          "입니다. 정상 수령과 누적액이 같아지는 손익분기는 약 " + ageText(deferBreak) + "입니다.";
+
+        captionEl.textContent =
+          "정상 " + normalAge + "세, 월 " + bigWon(base) + " 기준으로 " + compareAge +
+          "세까지 받은 누적액입니다. 노란 줄이 위에서 고른 조기·연기 연수입니다.";
+        cumHeadEl.textContent = compareAge + "세까지 누적액";
+
+        var html = "";
+        for (var offset = -5; offset <= 5; offset++) {
+          var startAge = normalAge + offset;
+          var monthly = monthlyAt(base, offset);
+          var rate = Math.round((monthly / (base || 1)) * 1000) / 10;
+          var label = offset < 0 ? Math.abs(offset) + "년 조기" : offset > 0 ? offset + "년 연기" : "정상 수령";
+          var cls = offset === 0 ? "is-normal" : (offset === -earlyYears || offset === deferYears) ? "is-picked" : "";
+          html +=
+            '<tr class="' + cls + '">' +
+            '<td data-label="받는 방식">' + label + "</td>" +
+            '<td data-label="시작 나이">' + startAge + "세</td>" +
+            '<td data-label="지급률">' + rate + "%</td>" +
+            '<td data-label="월 수령액">' + won(monthly) + "</td>" +
+            '<td data-label="' + compareAge + '세까지 누적액">' + bigWon(cumulative(monthly, startAge, compareAge)) + "</td>" +
+            "</tr>";
+        }
+        rowsEl.innerHTML = html;
+      }
+
+      [normalAgeEl, baseEl, earlyYearsEl, deferYearsEl, compareAgeEl].forEach(function (el) {
+        el.addEventListener("input", render);
+        el.addEventListener("change", render);
+      });
+      render();
+    })();
+  </script>
+</Base>

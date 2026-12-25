@@ -14,6 +14,7 @@ type UrlEntry = { loc: string; lastmod?: string; images: Image[] };
 /** 목록이 아닌 고정 페이지. 화면에 사이트 설정의 문구가 들어가면 그 파일도 봅니다. */
 const staticPages: { path: string; sources: string[] }[] = [
   { path: "/roadmap/", sources: ["src/pages/roadmap.astro"] },
+  { path: "/pension-early-defer-calculator/", sources: ["src/pages/pension-early-defer-calculator.astro"] },
   { path: "/about/", sources: ["src/pages/about.astro"] },
   { path: "/privacy/", sources: ["src/pages/privacy.astro", "site.config.ts"] },
   { path: "/terms/", sources: ["src/pages/terms.astro"] },
