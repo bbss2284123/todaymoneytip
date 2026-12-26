@@ -990,3 +990,124 @@ th { font-weight: 800; }
   }
   .home-side { margin-top: 0; }
 }
+
+/* 2026-12-26 다듬기: 첫 화면 결론·표·카드 스캔 개선 (남색·초록 정체성 유지) */
+/* 홈: 히어로·주제 타일을 줄여 첫 글 카드가 더 일찍 보이게 */
+.home-page { padding-top: 20px; }
+.hero { padding: 22px 20px 16px; }
+.hero h1 { font-size: 30px; }
+.hero-art { width: min(160px, 56%); }
+.home-block { margin-top: 28px; }
+.topic-tile { min-height: 108px; gap: 8px; padding: 14px 10px; }
+.topic-icon { width: 48px; height: 48px; }
+.topic-icon svg { width: 26px; height: 26px; }
+/* 홈 카드: 카테고리와 날짜를 한 줄로, 제목은 두 줄까지만 */
+.post-grid { gap: 14px; }
+.post-card { border-radius: 18px; }
+.post-card-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  padding: 12px 16px 16px;
+}
+.post-badge { grid-column: 1; grid-row: 1; }
+.post-card .post-date { grid-column: 2; grid-row: 1; margin: 0; white-space: nowrap; }
+.post-card h3 {
+  grid-column: 1 / -1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.post-excerpt { grid-column: 1 / -1; }
+@media (min-width: 800px) {
+  .hero { padding: 40px 44px; }
+  .hero h1 { font-size: 42px; }
+  .hero-art { width: 220px; }
+}
+/* 글 첫 화면: 경로·날짜·차례를 조용하게, 결론 박스를 남색으로 또렷하게 */
+.article { margin-top: 20px; }
+.crumbs { font-size: 17px; color: #5c574f; margin-bottom: 10px; }
+.crumbs a { color: #1b3a6b; font-weight: 700; text-decoration: none; }
+.article > .post-date { margin: 0 0 14px; }
+.toc {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fbfaf7;
+  padding: 2px 16px;
+  margin-bottom: 18px;
+}
+.toc summary { min-height: 48px; font-size: 18px; color: #1b3a6b; }
+.toc ol { margin: 0 0 12px; padding-left: 24px; }
+.toc li { margin: 6px 0; }
+.callout-summary, .answer-box { background: #eef3fa; border-left-color: #1b3a6b; }
+.callout-summary .callout-label, .answer-box .callout-label { color: #1b3a6b; }
+.glance { gap: 8px; }
+.glance strong { color: #1b3a6b; }
+.glance-lead { font-size: 25px; }
+@media (min-width: 768px) { .glance-lead { font-size: 28px; } }
+/* 본문 스캔: 소제목 간격 축소, 문단·목록 호흡, 숫자·링크 강조 */
+.article h2, .prose h2 { margin-top: 2.1rem; }
+.prose > h2::before { background: #1b3a6b; }
+.article h3, .prose h3 { font-size: 21px; margin-top: 1.35em; }
+.prose p { margin-bottom: 1em; }
+.prose li { margin-bottom: 10px; }
+.prose a { font-weight: 700; text-underline-offset: 3px; }
+.num-key { color: #1b3a6b; }
+.num-plus { color: #1f6b45; }
+/* 표: 첫 칸을 행 제목으로, 값은 숫자 정렬로 한눈에 */
+th { background: #e7eef8; color: #1b3a6b; }
+td { font-variant-numeric: tabular-nums; }
+@media (max-width: 720px) {
+  .table-scroll table { font-size: 18px; }
+  .table-scroll tr { padding: 0 0 6px; overflow: hidden; }
+  .table-scroll td { grid-template-columns: 5.6em 1fr; padding: 9px 14px; }
+  .table-scroll td:first-child {
+    display: block;
+    background: #e7eef8;
+    color: #1b3a6b;
+    font-weight: 800;
+    padding: 10px 14px;
+    margin-bottom: 4px;
+  }
+  .table-scroll td:first-child::before { content: none; }
+}
+/* 체크리스트·FAQ·관련 글·출처 블록 */
+.check label { min-height: 52px; gap: 12px; padding: 6px 0; }
+.check input[type="checkbox"] { width: 24px; height: 24px; flex: none; accent-color: #1f6b45; }
+.faq, .sources, .related { margin: 0 0 16px; padding: 18px; }
+.faq summary { padding: 6px 0; gap: 12px; }
+.faq summary::after {
+  content: "+";
+  margin-left: auto;
+  flex: none;
+  font-size: 24px;
+  font-weight: 800;
+  color: #1b3a6b;
+}
+.faq details[open] summary::after { content: "−"; }
+.faq details p { margin-bottom: 16px; }
+.related ul, .sources ul { margin: 0; padding: 0; list-style: none; }
+.related li a, .sources li a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eeeae4;
+  text-decoration: none;
+  line-height: 1.45;
+}
+.related li:last-child a, .sources li:last-child a { border-bottom: 0; }
+.related li a { color: #111; font-size: 19px; font-weight: 700; }
+.related li a::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: none;
+  margin-left: auto;
+  border-right: 2.5px solid #1b3a6b;
+  border-bottom: 2.5px solid #1b3a6b;
+  transform: rotate(-45deg);
+}
+.sources li a { color: #1b3a6b; font-size: 17px; font-weight: 700; }
