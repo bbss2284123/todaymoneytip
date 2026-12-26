@@ -9,7 +9,83 @@ const moel = "고용노동부 · 2026";
 const law = "근로자퇴직급여 보장법 · 2026";
 const gohyang = "고향사랑e음 · 2026";
 
+const localtax = "지방세법 · 2026";
+
 export const figures: Record<string, Figure[]> = {
+  "car-tax-prepay-2027": [
+    {
+      id: "lead",
+      kind: "summary",
+      ratio: "1:1",
+      kicker: "자동차세 연납",
+      lead: "약 4.58% 공제",
+      rows: [
+        { label: "신청·납부", value: "1월 16일~2월 1일", tone: "base" },
+        { label: "이자율", value: "5%", tone: "base" },
+        { label: "2,000cc 신차", value: "23,792원 절감", tone: "up" },
+      ],
+      source: localtax,
+      alt: "자동차세 연납은 2027년 1월 16일부터 2월 1일까지 신청하면 이자율 5%가 남은 334일분에 붙어 연세액의 약 4.58%가 깎이고, 2,000cc 신차는 23,792원을 아낍니다.",
+      caption: "2027년 1월 연납, 지방교육세 포함입니다.",
+    },
+    {
+      id: "bars",
+      kind: "bar",
+      ratio: "4:5",
+      title: "배기량별 절감액",
+      bars: [
+        { label: "1,000cc", value: "4,758원", amount: 4758, tone: "base" },
+        { label: "1,600cc", value: "13,323원", amount: 13323, tone: "base" },
+        { label: "2,000cc", value: "23,792원", amount: 23792, tone: "up" },
+      ],
+      source: localtax,
+      alt: "자동차세 연납 절감액은 신차 기준 1,000cc 4,758원, 1,600cc 13,323원, 2,000cc 23,792원입니다.",
+      caption: "비영업용 승용차 신차, 지방교육세 포함입니다.",
+    },
+    {
+      id: "age",
+      kind: "bar",
+      ratio: "4:5",
+      title: "차령별 절감액",
+      bars: [
+        { label: "신차", value: "23,792원", amount: 23792, tone: "up" },
+        { label: "7년", value: "17,844원", amount: 17844, tone: "base" },
+        { label: "12년 이상", value: "11,896원", amount: 11896, tone: "base" },
+      ],
+      source: localtax,
+      alt: "2,000cc 자동차세 연납 절감액은 신차 23,792원, 차령 7년 17,844원, 12년 이상 11,896원입니다.",
+      caption: "2,000cc 기준, 지방교육세 포함입니다.",
+    },
+    {
+      id: "apply-steps",
+      kind: "steps",
+      ratio: "4:5",
+      title: "신청 순서",
+      steps: [
+        { title: "등록지 확인", detail: "서울인지 먼저" },
+        { title: "위택스·이택스", detail: "서울은 이택스" },
+        { title: "2월 1일까지 납부", detail: "기한 넘기면 공제 없음" },
+      ],
+      source: localtax,
+      alt: "자동차세 연납 신청 순서. 등록지가 서울인지 확인하고, 서울은 이택스 그 외는 위택스에서 신청해 2월 1일까지 납부합니다.",
+      caption: "작년 연납자는 고지서를 기다리면 됩니다.",
+    },
+    {
+      id: "timing",
+      kind: "summary",
+      ratio: "1:1",
+      kicker: "놓치면 줄어들어요",
+      lead: "1월이 가장 커요",
+      rows: [
+        { label: "1월", value: "약 4.58%", tone: "up" },
+        { label: "3월", value: "약 3.77%", tone: "base" },
+        { label: "9월", value: "약 1.25%", tone: "down" },
+      ],
+      source: localtax,
+      alt: "자동차세 연납 공제율은 1월 약 4.58%, 3월 약 3.77%, 9월 약 1.25%로 늦을수록 줄어듭니다.",
+      caption: "연세액 기준 실효 공제율입니다.",
+    },
+  ],
   "four-insurance-rate-2027": [
     {
       id: "lead",
