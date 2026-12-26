@@ -21,7 +21,6 @@ export const figures: Record<string, Figure[]> = {
       lead: "약 4.58% 공제",
       rows: [
         { label: "신청·납부", value: "1월 16일~2월 1일", tone: "base" },
-        { label: "이자율", value: "5%", tone: "base" },
         { label: "2,000cc 신차", value: "23,792원 절감", tone: "up" },
       ],
       source: localtax,
@@ -79,7 +78,6 @@ export const figures: Record<string, Figure[]> = {
       rows: [
         { label: "1월", value: "약 4.58%", tone: "up" },
         { label: "3월", value: "약 3.77%", tone: "base" },
-        { label: "9월", value: "약 1.25%", tone: "down" },
       ],
       source: localtax,
       alt: "자동차세 연납 공제율은 1월 약 4.58%, 3월 약 3.77%, 9월 약 1.25%로 늦을수록 줄어듭니다.",
