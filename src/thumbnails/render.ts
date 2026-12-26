@@ -157,11 +157,13 @@ export function titleSize(lines: string[], textWidth: number): number {
   return Math.max(54, Math.min(98, Math.floor(textWidth / factor)));
 }
 
+// 2026-12-26 새 기준: 제목 1줄 지향 + 핵심 숫자 1개 크게 + 보조 1줄.
+// 체크리스트·단계·표 행은 최대 3개까지만 이미지에 넣는다.
 function figureSize(text: string): number {
   const n = [...text].length;
-  if (n <= 4) return 56;
-  if (n <= 7) return 48;
-  return 42;
+  if (n <= 4) return 68;
+  if (n <= 7) return 58;
+  return 50;
 }
 
 export async function renderThumb(input: ThumbInput): Promise<Buffer> {
@@ -244,18 +246,6 @@ function layout(input: ThumbInput, theme: ThumbTheme, icon: string, art: string,
           ]),
         ],
       ),
-      el(
-        {
-          position: "absolute",
-          top: 18,
-          left: input.width - 168,
-          fontSize: 16,
-          fontWeight: 700,
-          color: "#ffffff",
-          opacity: 0.55,
-        },
-        "오늘의 머니팁",
-      ),
     ],
   );
 }
@@ -322,7 +312,7 @@ function extras(input: ThumbInput): unknown {
   if (input.style === "checklist" && input.checks?.length) {
     return el(
       { flexDirection: "column", gap: 10, marginTop: 16 },
-      input.checks.map((item) =>
+      input.checks.slice(0, 3).map((item) =>
         el({ alignItems: "center" }, [
           el(
             { width: 28, height: 28, borderRadius: 8, background: "#ffffff", alignItems: "center", justifyContent: "center", marginRight: 10 },
@@ -336,7 +326,7 @@ function extras(input: ThumbInput): unknown {
   if (input.style === "timeline" && input.steps?.length) {
     return el(
       { gap: 10, marginTop: 16, flexWrap: "wrap" },
-      input.steps.map((step) =>
+      input.steps.slice(0, 3).map((step) =>
         el(
           { background: "rgba(255,255,255,0.16)", borderRadius: 999, padding: "8px 14px", fontSize: 28, fontWeight: 700, color: "#ffffff" },
           step,
@@ -352,9 +342,9 @@ export async function renderExplainer(title: string, rows: { left: string; right
     el(
       { width: 1200, height: 675, background: PAPER, padding: 48, flexDirection: "column", fontFamily: "Pretendard", color: INK },
       [
-        el({ fontSize: 40, fontWeight: 700, marginBottom: 28 }, title),
-        ...rows.map((row) =>
-          el({ width: "100%", justifyContent: "space-between", borderTop: "1px solid #e6e4df", padding: "18px 0", fontSize: 32 }, [
+        el({ fontSize: 52, fontWeight: 800, marginBottom: 32 }, title),
+        ...rows.slice(0, 3).map((row) =>
+          el({ width: "100%", justifyContent: "space-between", borderTop: "1px solid #e6e4df", padding: "26px 0", fontSize: 42 }, [
             el({ width: 460 }, row.left),
             el({ width: 560, justifyContent: "flex-end", color: "#1b3a6b", fontWeight: 700 }, row.right),
           ]),

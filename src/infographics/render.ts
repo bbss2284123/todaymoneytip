@@ -10,11 +10,13 @@ const UP = "#1f5fbf";
 const DOWN = "#b42318";
 const PAPER = "#f3efe6";
 
-/** Smallest glyph. 38px on a 720 canvas is ~18px CSS in a 350px column. */
-const MIN = 38;
-const LABEL = 42;
-const TITLE = 52;
-const NUM = 72;
+// 2026-12-26 새 기준: 이미지 글자는 제목 1줄 + 핵심 숫자 1개 + 보조 1줄까지만,
+// 표 형태 행은 최대 3행. catalog.ts에 새 그림을 넣을 때 행을 3개 이하로 줄이고
+// 자세한 설명은 본문 글로 옮긴다. 남은 글자는 아래처럼 크게 유지한다.
+const MIN = 40;
+const LABEL = 46;
+const TITLE = 60;
+const NUM = 84;
 
 const fonts = new Map<number, Buffer>();
 const iconCache = new Map<string, string>();
@@ -129,7 +131,7 @@ function summary(fig: SummaryFigure, accent: string, wash: string, icon: string,
       iconBadge(icon, wash),
       el({ flexDirection: "column", marginLeft: 18, flex: 1 }, [
         el({ fontSize: LABEL, fontWeight: 800, color: accent }, fig.kicker),
-        el({ fontSize: [...fig.lead].length > 12 ? 60 : NUM, fontWeight: 800, letterSpacing: -1.5, lineHeight: 1.18, marginTop: 4, wordBreak: "keep-all" }, fig.lead),
+        el({ fontSize: [...fig.lead].length > 12 ? 68 : NUM, fontWeight: 800, letterSpacing: -1.5, lineHeight: 1.18, marginTop: 4, wordBreak: "keep-all" }, fig.lead),
       ]),
     ]),
     el({ flexGrow: 1, flexDirection: "column", justifyContent: "space-around" }, fig.rows.map((row) =>
@@ -143,7 +145,7 @@ function summary(fig: SummaryFigure, accent: string, wash: string, icon: string,
         },
         [
           el({ fontSize: LABEL, fontWeight: 800, color: MUTED, wordBreak: "keep-all" }, row.label),
-          el({ fontSize: [...row.value].length > 10 ? 54 : 64, fontWeight: 800, color: toneColor(row.tone), marginTop: 2, wordBreak: "keep-all" }, row.value),
+          el({ fontSize: [...row.value].length > 10 ? 62 : 76, fontWeight: 800, color: toneColor(row.tone), marginTop: 2, wordBreak: "keep-all" }, row.value),
         ],
       ),
     )),
