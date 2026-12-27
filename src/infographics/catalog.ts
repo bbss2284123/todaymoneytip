@@ -12,6 +12,78 @@ const gohyang = "고향사랑e음 · 2026";
 const localtax = "지방세법 · 2026";
 
 export const figures: Record<string, Figure[]> = {
+  "year-end-tax-simplified-2027": [
+    {
+      id: "lead",
+      kind: "summary",
+      ratio: "1:1",
+      kicker: "연말정산 간소화",
+      lead: "1월 15일 개통",
+      rows: [
+        { label: "공제자료", value: "46종", tone: "up" },
+        { label: "동의 마감", value: "1월 19일", tone: "base" },
+      ],
+      source: nts,
+      alt: "연말정산 간소화 서비스는 2027년 1월 15일 개통해 공제자료 46종을 제공하고, 일괄제공 동의 마감은 1월 19일입니다.",
+      caption: "2026년 귀속 연말정산 기준입니다.",
+    },
+    {
+      id: "schedule",
+      kind: "timeline",
+      ratio: "4:5",
+      title: "1월 일정",
+      marks: [
+        { label: "1월 14일", detail: "회사 명단 등록" },
+        { label: "1월 15일", detail: "간소화 개통" },
+        { label: "1월 19일", detail: "동의 마감" },
+      ],
+      source: nts,
+      alt: "연말정산 1월 일정. 1월 14일 회사 명단 등록, 1월 15일 간소화 개통, 1월 19일 동의 마감입니다.",
+      caption: "근로자 몫은 1월 19일 동의입니다.",
+    },
+    {
+      id: "consent-steps",
+      kind: "steps",
+      ratio: "4:5",
+      title: "동의 순서",
+      steps: [
+        { title: "홈택스 로그인", detail: "본인인증" },
+        { title: "일괄제공 메뉴", detail: "연말정산 간소화" },
+        { title: "동의 확인", detail: "조회·취소 가능" },
+      ],
+      source: nts,
+      alt: "일괄제공 동의 순서. 홈택스 로그인 후 연말정산 간소화 일괄제공 메뉴에서 동의하고 조회·취소할 수 있습니다.",
+      caption: "계속 근무자는 한 번만 동의합니다.",
+    },
+    {
+      id: "family",
+      kind: "summary",
+      ratio: "1:1",
+      kicker: "부양가족 자료",
+      lead: "1월 19일까지",
+      rows: [
+        { label: "부양가족 동의", value: "함께 넘어감", tone: "up" },
+        { label: "소득 초과", value: "자료 제외", tone: "base" },
+      ],
+      source: nts,
+      alt: "부양가족이 2027년 1월 19일까지 자료제공에 동의하면 자료가 함께 넘어가고, 소득기준을 초과하면 자료가 제공되지 않습니다.",
+      caption: "소득 100만 원 초과가 기준입니다.",
+    },
+    {
+      id: "paper-steps",
+      kind: "steps",
+      ratio: "4:5",
+      title: "서면동의도 돼요",
+      steps: [
+        { title: "신청서 작성", detail: "일괄제공 신청서" },
+        { title: "신분증 지참", detail: "본인 확인" },
+        { title: "세무서 제출", detail: "회사 취합 가능" },
+      ],
+      source: nts,
+      alt: "서면동의 순서. 일괄제공 신청서를 작성하고 신분증을 지참해 세무서에 제출하며, 회사 담당자가 취합해 제출할 수도 있습니다.",
+      caption: "전자 본인인증이 어려울 때입니다.",
+    },
+  ],
   "car-tax-prepay-2027": [
     {
       id: "lead",
