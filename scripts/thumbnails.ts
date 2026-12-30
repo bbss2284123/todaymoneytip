@@ -209,7 +209,16 @@ async function main() {
       thumbNumber?: string;
       thumbImage?: string;
     };
-    if (data.thumbImage) continue;
+    if (data.thumbImage) {
+      // 그림 대표 이미지: image-sources/thumb/<id>/*.b64를 빌드 때 public/thumb/<id>/로 푼다.
+      const srcDir = path.join(process.cwd(), "image-sources", "thumb", id);
+      const dir = path.join(outDir, id);
+      mkdirSync(dir, { recursive: true });
+      for (const name of readdirSync(srcDir).filter((n) => n.endsWith(".b64"))) {
+        writeFileSync(path.join(dir, name.replace(/\.b64$/, "")), Buffer.from(readFileSync(path.join(srcDir, name), "utf8").trim(), "base64"));
+      }
+      continue;
+    }
     const dir = path.join(outDir, id);
     mkdirSync(dir, { recursive: true });
     const base = {

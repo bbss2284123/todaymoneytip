@@ -12,6 +12,22 @@ const gohyang = "고향사랑e음 · 2026";
 const localtax = "지방세법 · 2026";
 
 export const figures: Record<string, Figure[]> = {
+  "basic-pension-selection-2027": [
+    {
+      id: "lead",
+      kind: "summary",
+      ratio: "1:1",
+      kicker: "기초연금 선정기준액",
+      lead: "아직 고시 전",
+      rows: [
+        { label: "2026년 단독 기준", value: "월 247만 원", tone: "base" },
+        { label: "2027년 고시 기한", value: "12월 31일", tone: "up" },
+      ],
+      source: mohw,
+      alt: "2027년 기초연금 선정기준액은 아직 고시 전이고 고시 기한은 12월 31일입니다. 2026년 단독 기준은 월 247만 원입니다.",
+      caption: "2026년 12월 30일 확인 기준입니다.",
+    },
+  ],
   "year-end-tax-simplified-2027": [
     {
       id: "lead",
