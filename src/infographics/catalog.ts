@@ -12,6 +12,22 @@ const gohyang = "고향사랑e음 · 2026";
 const localtax = "지방세법 · 2026";
 
 export const figures: Record<string, Figure[]> = {
+  "year-end-tax-medical-expense": [
+    {
+      id: "lead",
+      kind: "summary",
+      ratio: "1:1",
+      kicker: "연말정산 의료비 공제",
+      lead: "총급여 3% 넘어야",
+      rows: [
+        { label: "넘는 금액 공제율", value: "15%", tone: "up" },
+        { label: "65세 이상 부모님", value: "한도 없음", tone: "base" },
+      ],
+      source: nts,
+      alt: "연말정산 의료비 공제는 총급여의 3%를 넘는 금액의 15%를 빼 주고, 65세 이상 부모님 병원비는 한도가 없습니다.",
+      caption: "2027년 1월 2일 확인 기준입니다.",
+    },
+  ],
   "basic-pension-selection-2027": [
     {
       id: "lead",
